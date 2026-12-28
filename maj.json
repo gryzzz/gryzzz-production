@@ -1,13 +1,11 @@
 {
- "version": "4.0",
- "zip": "https://codeload.github.com/gryzzz/gryzzz-production/zip/9b49f5c4f189fb3be002fe8cfc003acb24a4d059",
- "contenu": "daf5a5dfa306a2a39b844677193a19403c7533b4f745b0269a5e1c55bcaedbf6",
- "taille": 110240768,
+ "version": "4.0.1",
+ "zip": "https://codeload.github.com/gryzzz/gryzzz-production/zip/30e0288744b7f00de8b7fb1a110f1b30f97791ec",
+ "contenu": "4da92e0799057ee8d732c82faaab56510901ceadf98d061c8ce550cf594d1b09",
+ "taille": 110246650,
  "notes": [
-  "Mon IA apprend ta façon de monter",
-  "Aperçu fluide",
-  "Bibliothèque commune à tous tes projets",
-  "Export prêt à poster",
-  "24 modèles"
+  "Corrigé : l'app se bloquait après un moment (aperçu, vignettes, textes)",
+  "Corrigé : menus trop larges, Rayons X qui zoomait sans fin",
+  "Nouveau : si un calcul tombe, il repart tout seul"
  ]
 }
