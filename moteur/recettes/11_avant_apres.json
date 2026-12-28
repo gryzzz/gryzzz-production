@@ -1,0 +1,610 @@
+{
+ "id": "avant_apres",
+ "nom": "Avant / après",
+ "famille": "Prêts",
+ "description": "Le même plan terne, puis transformé au moment du choc.",
+ "fixe": true,
+ "duree": 18.56,
+ "nb_plans": 8,
+ "format": null,
+ "plans": [
+  {
+   "n": 82,
+   "entree": "sec",
+   "sortie": null,
+   "effets": [],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 4,
+    "contraste": 0,
+    "saturation": -42,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 0,
+    "vignette": 0,
+    "grain": 22,
+    "roues": {
+     "ombres": [
+      8,
+      12,
+      18
+     ],
+     "moyens": [
+      0,
+      0,
+      0
+     ],
+     "hautes": [
+      0,
+      0,
+      0
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0.17
+      ],
+      [
+       0.4,
+       0.45
+      ],
+      [
+       1,
+       0.88
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.0,
+   "pousse": 0,
+   "pulses": false
+  },
+  {
+   "n": 54,
+   "entree": "sec",
+   "sortie": null,
+   "effets": [],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 4,
+    "contraste": 0,
+    "saturation": -42,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 0,
+    "vignette": 0,
+    "grain": 22,
+    "roues": {
+     "ombres": [
+      8,
+      12,
+      18
+     ],
+     "moyens": [
+      0,
+      0,
+      0
+     ],
+     "hautes": [
+      0,
+      0,
+      0
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0.17
+      ],
+      [
+       0.4,
+       0.45
+      ],
+      [
+       1,
+       0.88
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.1,
+   "pousse": 0,
+   "pulses": false
+  },
+  {
+   "n": 55,
+   "entree": "sec",
+   "sortie": null,
+   "effets": [],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 4,
+    "contraste": 0,
+    "saturation": -42,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 0,
+    "vignette": 0,
+    "grain": 22,
+    "roues": {
+     "ombres": [
+      8,
+      12,
+      18
+     ],
+     "moyens": [
+      0,
+      0,
+      0
+     ],
+     "hautes": [
+      0,
+      0,
+      0
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0.17
+      ],
+      [
+       0.4,
+       0.45
+      ],
+      [
+       1,
+       0.88
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.0,
+   "pousse": 0,
+   "pulses": false
+  },
+  {
+   "n": 54,
+   "entree": "griffure",
+   "sortie": null,
+   "effets": [
+    {
+     "nom": "halo",
+     "force": 0.4
+    }
+   ],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": 0,
+    "saturation": 16,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 35,
+    "vignette": 25,
+    "grain": 0,
+    "roues": {
+     "ombres": [
+      -34,
+      4,
+      30
+     ],
+     "moyens": [
+      4,
+      0,
+      2
+     ],
+     "hautes": [
+      18,
+      8,
+      -16
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0
+      ],
+      [
+       0.22,
+       0.12
+      ],
+      [
+       0.5,
+       0.54
+      ],
+      [
+       0.78,
+       0.9
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.05,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 55,
+   "entree": "sec",
+   "sortie": null,
+   "effets": [],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": 0,
+    "saturation": 16,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 35,
+    "vignette": 25,
+    "grain": 0,
+    "roues": {
+     "ombres": [
+      -34,
+      4,
+      30
+     ],
+     "moyens": [
+      4,
+      0,
+      2
+     ],
+     "hautes": [
+      18,
+      8,
+      -16
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0
+      ],
+      [
+       0.22,
+       0.12
+      ],
+      [
+       0.5,
+       0.54
+      ],
+      [
+       0.78,
+       0.9
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.1300000000000001,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 55,
+   "entree": "volet",
+   "sortie": null,
+   "effets": [],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": 0,
+    "saturation": 6,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 0,
+    "vignette": 0,
+    "grain": 0,
+    "roues": {
+     "ombres": [
+      -26,
+      8,
+      26
+     ],
+     "moyens": [
+      8,
+      0,
+      -6
+     ],
+     "hautes": [
+      20,
+      6,
+      -18
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       0.19
+      ],
+      [
+       0.5,
+       0.52
+      ],
+      [
+       0.75,
+       0.83
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.05,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 54,
+   "entree": "sec",
+   "sortie": null,
+   "effets": [],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": 0,
+    "saturation": 6,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 0,
+    "vignette": 0,
+    "grain": 0,
+    "roues": {
+     "ombres": [
+      -26,
+      8,
+      26
+     ],
+     "moyens": [
+      8,
+      0,
+      -6
+     ],
+     "hautes": [
+      20,
+      6,
+      -18
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       0.19
+      ],
+      [
+       0.5,
+       0.52
+      ],
+      [
+       0.75,
+       0.83
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.1300000000000001,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 55,
+   "entree": "sec",
+   "sortie": null,
+   "effets": [],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": 0,
+    "saturation": 16,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 35,
+    "vignette": 25,
+    "grain": 0,
+    "roues": {
+     "ombres": [
+      -34,
+      4,
+      30
+     ],
+     "moyens": [
+      4,
+      0,
+      2
+     ],
+     "hautes": [
+      18,
+      8,
+      -16
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0
+      ],
+      [
+       0.22,
+       0.12
+      ],
+      [
+       0.5,
+       0.54
+      ],
+      [
+       0.78,
+       0.9
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.0,
+   "pousse": 1,
+   "pulses": false
+  }
+ ],
+ "calques": [
+  {
+   "police": "oswald",
+   "couleur": [
+    255,
+    255,
+    255
+   ],
+   "couleur2": [
+    124,
+    255,
+    43
+   ],
+   "contour": 0.0,
+   "ombre": 0.0,
+   "fond_texte": [
+    8,
+    8,
+    8
+   ],
+   "animation": "aucune",
+   "alignement": "centre",
+   "taille": 0.7,
+   "x": 0.5,
+   "y": 0.14,
+   "genre": "texte",
+   "texte": "AVANT",
+   "a": 7,
+   "b": 184
+  },
+  {
+   "police": "archivo",
+   "couleur": [
+    8,
+    8,
+    8
+   ],
+   "couleur2": null,
+   "contour": 0.0,
+   "ombre": 0.0,
+   "fond_texte": [
+    124,
+    255,
+    43
+   ],
+   "animation": "glisse",
+   "alignement": "centre",
+   "taille": 0.8,
+   "x": 0.5,
+   "y": 0.14,
+   "genre": "texte",
+   "texte": "APRÈS",
+   "a": 194,
+   "b": 453
+  }
+ ],
+ "sons": [
+  {
+   "nom": "montee_aigue",
+   "a": 136,
+   "volume": 0.45
+  },
+  {
+   "nom": "impact_griffe",
+   "a": 190,
+   "volume": 0.6
+  },
+  {
+   "nom": "souffle_court",
+   "a": 294,
+   "volume": 0.4
+  }
+ ]
+}

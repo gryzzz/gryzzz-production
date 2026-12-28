@@ -1,0 +1,232 @@
+{
+ "souffle_court": {
+  "titre": "Souffle court",
+  "duree": 0.6,
+  "appui": 0.22
+ },
+ "souffle_long": {
+  "titre": "Souffle long",
+  "duree": 1.7,
+  "appui": 0.85
+ },
+ "impact_grave": {
+  "titre": "Impact grave",
+  "duree": 2.4,
+  "appui": 0.004
+ },
+ "impact_metal": {
+  "titre": "Impact métal",
+  "duree": 2.2,
+  "appui": 0.003
+ },
+ "boom_808": {
+  "titre": "Boom 808",
+  "duree": 2.6,
+  "appui": 0.004
+ },
+ "montee": {
+  "titre": "Montée",
+  "duree": 2.55,
+  "appui": 2.49
+ },
+ "montee_inverse": {
+  "titre": "Montée inversée",
+  "duree": 1.95,
+  "appui": 1.895
+ },
+ "flash": {
+  "titre": "Flash photo",
+  "duree": 1.9,
+  "appui": 0.011
+ },
+ "glitch": {
+  "titre": "Glitch",
+  "duree": 0.75,
+  "appui": 0.003
+ },
+ "tourne_disque": {
+  "titre": "Tourne-disque",
+  "duree": 1.15,
+  "appui": 0.05
+ },
+ "arret_bande": {
+  "titre": "Arrêt de bande",
+  "duree": 1.4,
+  "appui": 1.1
+ },
+ "caisse": {
+  "titre": "Tiroir-caisse",
+  "duree": 1.9,
+  "appui": 0.2
+ },
+ "etincelle": {
+  "titre": "Étincelle",
+  "duree": 1.0,
+  "appui": 0.002
+ },
+ "tonnerre": {
+  "titre": "Tonnerre",
+  "duree": 5.0,
+  "appui": 0.06
+ },
+ "moteur": {
+  "titre": "Passage de voiture",
+  "duree": 3.4,
+  "appui": 1.6
+ },
+ "coeur": {
+  "titre": "Battement de cœur",
+  "duree": 1.9,
+  "appui": 0.01
+ },
+ "clic_menu": {
+  "titre": "Clic de menu",
+  "duree": 0.16,
+  "appui": 0.003
+ },
+ "logo": {
+  "titre": "Signature logo",
+  "duree": 3.0,
+  "appui": 1.2
+ },
+ "intro_grizzly": {
+  "titre": "Intro Grizzly",
+  "duree": 5.0,
+  "appui": 0.0
+ },
+ "rugissement": {
+  "titre": "Rugissement",
+  "duree": 2.57,
+  "appui": 0.4
+ },
+ "impact_sous_sol": {
+  "titre": "Impact sous-sol",
+  "duree": 3.2,
+  "appui": 0.004
+ },
+ "impact_verre": {
+  "titre": "Verre brisé",
+  "duree": 1.9,
+  "appui": 0.004
+ },
+ "impact_sec": {
+  "titre": "Coup sec",
+  "duree": 0.9,
+  "appui": 0.003
+ },
+ "impact_cinema": {
+  "titre": "Coup de cinéma",
+  "duree": 4.2,
+  "appui": 0.05
+ },
+ "impact_griffe": {
+  "titre": "Coup de griffes",
+  "duree": 1.5,
+  "appui": 0.02
+ },
+ "montee_tension": {
+  "titre": "Montée de tension",
+  "duree": 4.05,
+  "appui": 3.98
+ },
+ "montee_aigue": {
+  "titre": "Montée aiguë",
+  "duree": 2.24,
+  "appui": 2.19
+ },
+ "montee_roulement": {
+  "titre": "Roulement de caisse",
+  "duree": 2.7,
+  "appui": 2.4
+ },
+ "descente_grave": {
+  "titre": "Descente grave",
+  "duree": 2.6,
+  "appui": 0.02
+ },
+ "descente_aigue": {
+  "titre": "Chute aiguë",
+  "duree": 1.8,
+  "appui": 0.01
+ },
+ "basse_longue": {
+  "titre": "Basse 808 longue",
+  "duree": 3.4,
+  "appui": 0.004
+ },
+ "basse_glisse": {
+  "titre": "Basse 808 qui glisse",
+  "duree": 2.4,
+  "appui": 0.004
+ },
+ "basse_courte": {
+  "titre": "Basse 808 courte",
+  "duree": 0.8,
+  "appui": 0.003
+ },
+ "scratch_double": {
+  "titre": "Double scratch",
+  "duree": 0.7,
+  "appui": 0.06
+ },
+ "scratch_rapide": {
+  "titre": "Scratch rapide",
+  "duree": 1.0,
+  "appui": 0.03
+ },
+ "rembobinage": {
+  "titre": "Rembobinage",
+  "duree": 1.5,
+  "appui": 1.36
+ },
+ "foule_acclame": {
+  "titre": "Foule en feu",
+  "duree": 4.0,
+  "appui": 0.55
+ },
+ "foule_applaudit": {
+  "titre": "Applaudissements",
+  "duree": 4.0,
+  "appui": 0.6
+ },
+ "foule_hey": {
+  "titre": "Foule qui crie",
+  "duree": 1.6,
+  "appui": 0.02
+ },
+ "passage_vent": {
+  "titre": "Passage de vent",
+  "duree": 1.0,
+  "appui": 0.42
+ },
+ "passage_laser": {
+  "titre": "Passage laser",
+  "duree": 0.75,
+  "appui": 0.004
+ },
+ "passage_page": {
+  "titre": "Page tournée",
+  "duree": 0.8,
+  "appui": 0.46
+ },
+ "ambiance_ville": {
+  "titre": "Ville la nuit",
+  "duree": 12.0,
+  "appui": 0.0
+ },
+ "ambiance_pluie": {
+  "titre": "Pluie sur la ville",
+  "duree": 10.0,
+  "appui": 0.0
+ },
+ "ambiance_vinyle": {
+  "titre": "Craquement de vinyle",
+  "duree": 8.0,
+  "appui": 0.0
+ },
+ "ambiance_sombre": {
+  "titre": "Nappe sombre",
+  "duree": 12.0,
+  "appui": 0.0
+ }
+}

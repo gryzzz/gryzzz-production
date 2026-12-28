@@ -1,0 +1,779 @@
+{
+ "id": "retro_vhs",
+ "nom": "Rétro VHS",
+ "famille": "Prêts",
+ "description": "Une vieille cassette : écran qui s'allume, bandes et texte vert.",
+ "fixe": true,
+ "duree": 25.0,
+ "nb_plans": 9,
+ "format": null,
+ "plans": [
+  {
+   "n": 94,
+   "entree": "cathode",
+   "sortie": null,
+   "effets": [
+    {
+     "nom": "vhs",
+     "force": 0.6
+    }
+   ],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": -10,
+    "saturation": 20,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 0,
+    "vignette": 0,
+    "grain": 30,
+    "roues": {
+     "ombres": [
+      14,
+      -10,
+      26
+     ],
+     "moyens": [
+      -4,
+      6,
+      6
+     ],
+     "hautes": [
+      6,
+      12,
+      -8
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0.07
+      ],
+      [
+       0.25,
+       0.25
+      ],
+      [
+       0.6,
+       0.64
+      ],
+      [
+       1,
+       0.94
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.0,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 62,
+   "entree": "sec",
+   "sortie": null,
+   "effets": [
+    {
+     "nom": "vhs",
+     "force": 0.4
+    }
+   ],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": -10,
+    "saturation": 20,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 0,
+    "vignette": 0,
+    "grain": 30,
+    "roues": {
+     "ombres": [
+      14,
+      -10,
+      26
+     ],
+     "moyens": [
+      -4,
+      6,
+      6
+     ],
+     "hautes": [
+      6,
+      12,
+      -8
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0.07
+      ],
+      [
+       0.25,
+       0.25
+      ],
+      [
+       0.6,
+       0.64
+      ],
+      [
+       1,
+       0.94
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.2,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 63,
+   "entree": "tele_cassee",
+   "sortie": null,
+   "effets": [
+    {
+     "nom": "vhs",
+     "force": 0.4
+    }
+   ],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": -10,
+    "saturation": 20,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 0,
+    "vignette": 0,
+    "grain": 30,
+    "roues": {
+     "ombres": [
+      14,
+      -10,
+      26
+     ],
+     "moyens": [
+      -4,
+      6,
+      6
+     ],
+     "hautes": [
+      6,
+      12,
+      -8
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0.07
+      ],
+      [
+       0.25,
+       0.25
+      ],
+      [
+       0.6,
+       0.64
+      ],
+      [
+       1,
+       0.94
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.05,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 47,
+   "entree": "sec",
+   "sortie": null,
+   "effets": [
+    {
+     "nom": "vhs",
+     "force": 0.4
+    }
+   ],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": -10,
+    "saturation": 20,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 0,
+    "vignette": 0,
+    "grain": 30,
+    "roues": {
+     "ombres": [
+      14,
+      -10,
+      26
+     ],
+     "moyens": [
+      -4,
+      6,
+      6
+     ],
+     "hautes": [
+      6,
+      12,
+      -8
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0.07
+      ],
+      [
+       0.25,
+       0.25
+      ],
+      [
+       0.6,
+       0.64
+      ],
+      [
+       1,
+       0.94
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.35,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 46,
+   "entree": "sec",
+   "sortie": null,
+   "effets": [
+    {
+     "nom": "vhs",
+     "force": 0.4
+    },
+    {
+     "nom": "echos",
+     "force": 0.4
+    }
+   ],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": -10,
+    "saturation": 20,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 0,
+    "vignette": 0,
+    "grain": 30,
+    "roues": {
+     "ombres": [
+      14,
+      -10,
+      26
+     ],
+     "moyens": [
+      -4,
+      6,
+      6
+     ],
+     "hautes": [
+      6,
+      12,
+      -8
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0.07
+      ],
+      [
+       0.25,
+       0.25
+      ],
+      [
+       0.6,
+       0.64
+      ],
+      [
+       1,
+       0.94
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.1,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 94,
+   "entree": "tele_cassee",
+   "sortie": null,
+   "effets": [
+    {
+     "nom": "pixel_art",
+     "force": 0.7
+    }
+   ],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": -10,
+    "saturation": 20,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 0,
+    "vignette": 0,
+    "grain": 30,
+    "roues": {
+     "ombres": [
+      14,
+      -10,
+      26
+     ],
+     "moyens": [
+      -4,
+      6,
+      6
+     ],
+     "hautes": [
+      6,
+      12,
+      -8
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0.07
+      ],
+      [
+       0.25,
+       0.25
+      ],
+      [
+       0.6,
+       0.64
+      ],
+      [
+       1,
+       0.94
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.0,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 63,
+   "entree": "sec",
+   "sortie": null,
+   "effets": [
+    {
+     "nom": "vhs",
+     "force": 0.4
+    }
+   ],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": -10,
+    "saturation": 20,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 0,
+    "vignette": 0,
+    "grain": 30,
+    "roues": {
+     "ombres": [
+      14,
+      -10,
+      26
+     ],
+     "moyens": [
+      -4,
+      6,
+      6
+     ],
+     "hautes": [
+      6,
+      12,
+      -8
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0.07
+      ],
+      [
+       0.25,
+       0.25
+      ],
+      [
+       0.6,
+       0.64
+      ],
+      [
+       1,
+       0.94
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.25,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 62,
+   "entree": "sec",
+   "sortie": null,
+   "effets": [
+    {
+     "nom": "vhs",
+     "force": 0.4
+    }
+   ],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": -10,
+    "saturation": 20,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 0,
+    "vignette": 0,
+    "grain": 30,
+    "roues": {
+     "ombres": [
+      14,
+      -10,
+      26
+     ],
+     "moyens": [
+      -4,
+      6,
+      6
+     ],
+     "hautes": [
+      6,
+      12,
+      -8
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0.07
+      ],
+      [
+       0.25,
+       0.25
+      ],
+      [
+       0.6,
+       0.64
+      ],
+      [
+       1,
+       0.94
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": "depart",
+   "miroir": false,
+   "z": 1.05,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 94,
+   "entree": "cathode",
+   "sortie": "cathode",
+   "effets": [
+    {
+     "nom": "vhs",
+     "force": 0.75
+    }
+   ],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": -10,
+    "saturation": 20,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 0,
+    "vignette": 0,
+    "grain": 30,
+    "roues": {
+     "ombres": [
+      14,
+      -10,
+      26
+     ],
+     "moyens": [
+      -4,
+      6,
+      6
+     ],
+     "hautes": [
+      6,
+      12,
+      -8
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0.07
+      ],
+      [
+       0.25,
+       0.25
+      ],
+      [
+       0.6,
+       0.64
+      ],
+      [
+       1,
+       0.94
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.0,
+   "pousse": 1,
+   "pulses": false
+  }
+ ],
+ "calques": [
+  {
+   "police": "vt323",
+   "couleur": [
+    124,
+    255,
+    43
+   ],
+   "couleur2": null,
+   "contour": 0.0,
+   "ombre": 0.0,
+   "fond_texte": [
+    8,
+    8,
+    8
+   ],
+   "animation": "machine",
+   "alignement": "gauche",
+   "taille": 0.62,
+   "x": 0.27,
+   "y": 0.1,
+   "genre": "texte",
+   "texte": "LECTURE",
+   "a": 12,
+   "b": 90
+  },
+  {
+   "police": "righteous",
+   "couleur": [
+    255,
+    110,
+    200
+   ],
+   "couleur2": null,
+   "contour": 0.4,
+   "ombre": 0.6,
+   "fond_texte": null,
+   "animation": "vague",
+   "alignement": "centre",
+   "taille": 1.15,
+   "x": 0.5,
+   "y": 0.42,
+   "genre": "texte",
+   "texte": "TON TITRE",
+   "a": 100,
+   "b": 202
+  },
+  {
+   "police": "vt323",
+   "couleur": [
+    124,
+    255,
+    43
+   ],
+   "couleur2": null,
+   "contour": 0.0,
+   "ombre": 0.0,
+   "fond_texte": [
+    8,
+    8,
+    8
+   ],
+   "animation": "machine",
+   "alignement": "gauche",
+   "taille": 0.62,
+   "x": 0.32,
+   "y": 0.9,
+   "genre": "texte",
+   "texte": "28 DEC. 1996",
+   "a": 227,
+   "b": 305
+  },
+  {
+   "genre": "objet",
+   "nom": "voiture",
+   "a": 320,
+   "b": 398,
+   "x": 0.5,
+   "y": 0.3,
+   "taille": 0.7,
+   "opacite": 1.0,
+   "anim_e": {
+    "nom": "gauche",
+    "duree": 12
+   },
+   "anim_s": {
+    "nom": "droite",
+    "duree": 8
+   },
+   "anim_b": {
+    "nom": "flotte",
+    "force": 0.35
+   }
+  },
+  {
+   "police": "vt323",
+   "couleur": [
+    124,
+    255,
+    43
+   ],
+   "couleur2": null,
+   "contour": 0.0,
+   "ombre": 0.0,
+   "fond_texte": [
+    8,
+    8,
+    8
+   ],
+   "animation": "machine",
+   "alignement": "centre",
+   "taille": 0.8,
+   "x": 0.5,
+   "y": 0.5,
+   "genre": "texte",
+   "texte": "FIN DE LA CASSETTE",
+   "a": 547,
+   "b": 609
+  }
+ ],
+ "sons": [
+  {
+   "nom": "ambiance_vinyle",
+   "a": 0,
+   "volume": 0.6
+  },
+  {
+   "nom": "clic_menu",
+   "a": 3,
+   "volume": 0.5
+  },
+  {
+   "nom": "rembobinage",
+   "a": 278,
+   "volume": 0.35
+  },
+  {
+   "nom": "arret_bande",
+   "a": 574,
+   "volume": 0.45
+  }
+ ]
+}

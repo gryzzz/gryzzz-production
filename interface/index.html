@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Gryzzz Production</title>
+<link rel="icon" href="img/grizzly-tete.webp">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="grizzly.css">
+</head>
+<body>
+<div id="app">
+  <header id="barre">
+    <button id="logo" title="Projets" aria-haspopup="true"><img src="img/grizzly-tete.webp" alt=""><b>Gryzzz Production</b><i data-i="bas"></i></button>
+    <input id="nom" aria-label="Nom du projet" spellcheck="false" maxlength="60">
+    <span id="sauve" role="status"></span>
+    <button id="maj" class="petit" hidden><i data-i="recharge"></i><span></span></button>
+    <span class="vide"></span>
+    <button id="puce" hidden></button>
+    <button id="format" class="petit" aria-haspopup="true" title="Format de la vidéo"></button>
+    <div class="duo"><button id="annuler" class="ico" title="Annuler (⌘Z)" aria-label="Annuler"><i data-i="annuler"></i></button><button id="retablir" class="ico" title="Rétablir (⇧⌘Z)" aria-label="Rétablir"><i data-i="retablir"></i></button></div>
+    <button id="aide" class="ico" title="Guide et raccourcis" aria-label="Guide et raccourcis" aria-haspopup="true"><i data-i="aide"></i></button>
+    <button id="auto" class="bt"><i data-i="eclair"></i>Monter tout seul</button>
+    <button id="exporter" class="bt fort"><i data-i="export"></i>Exporter</button>
+  </header>
+
+  <aside id="kit">
+    <nav id="rail" role="tablist" aria-label="Le menu du kit" aria-orientation="vertical"></nav>
+    <div id="rayon">
+      <div id="enseigne"><h1 id="rayon-nom"></h1><p id="rayon-aide"></p></div>
+      <div id="cherche-b"><i data-i="loupe"></i><input id="cherche" placeholder="Chercher dans le menu" aria-label="Chercher dans le menu" spellcheck="false"></div>
+      <div id="grille" role="tabpanel"></div>
+    </div>
+  </aside>
+
+  <main id="centre">
+    <section id="scene">
+      <div id="cadre"><canvas id="ecran"></canvas><svg id="trajet" hidden></svg><div id="repere" hidden><div id="fantome"></div><span class="tige"></span><b data-p="nw"></b><b data-p="ne"></b><b data-p="sw"></b><b data-p="se"></b><b data-p="rot" title="Tourner"></b></div><span id="calcul" hidden>Aperçu rapide, le rendu arrive</span></div>
+      <div id="depart" hidden></div>
+    </section>
+    <div id="lecteur">
+      <span id="temps"><b>00:00</b><small>.00</small> / <span>00:00</span></span>
+      <span class="milieu">
+        <button class="ico" id="prec" title="Plan précédent" aria-label="Plan précédent"><i data-i="debut"></i></button>
+        <button id="jouer" title="Lire (espace)" aria-label="Lire"><i data-i="lire"></i></button>
+        <button class="ico" id="suiv" title="Plan suivant" aria-label="Plan suivant"><i data-i="finp"></i></button>
+      </span>
+      <span class="droite"><button class="ico" id="muet" title="Couper le son" aria-label="Couper le son"><i data-i="son"></i></button><button class="ico" id="zones-b" aria-pressed="false" title="Montrer ce que TikTok, Reels ou Shorts cachent" aria-label="Zones cachées par les réseaux"><i data-i="oeil"></i></button><button id="finesse" class="petit" title="Netteté de l'aperçu. L'export est toujours en pleine qualité."></button><button class="ico" id="plein" title="Plein écran" aria-label="Plein écran"><i data-i="plein"></i></button></span>
+    </div>
+  </main>
+
+  <aside id="reglages" aria-label="Réglages"></aside>
+
+  <section id="timeline" aria-label="Timeline">
+    <div id="poignee" title="Glisser pour agrandir la timeline"></div>
+    <div id="tl-barre">
+      <button id="couper" class="petit" title="Couper à la tête de lecture (S)"><i data-i="ciseaux"></i>Couper</button>
+      <button id="suppr" class="petit" title="Supprimer la sélection (Suppr)"><i data-i="poubelle"></i>Supprimer</button>
+      <button id="aimant" class="petit" aria-pressed="true" title="Les bords se collent aux repères tout seuls"><i data-i="aimant"></i>Aimant</button>
+      <button id="repere-b" class="petit" title="Poser un repère ici (M)"><i data-i="repere"></i>Repère</button>
+      <span class="sep"></span>
+      <button id="plus-video" class="petit" title="Ajouter une vidéo au montage"><i data-i="plus"></i>Vidéo</button>
+      <button id="morceau" class="petit"></button>
+      <button id="micro-b" class="petit" title="Enregistrer ma voix"><i data-i="micro"></i>Voix</button>
+      <button id="calmer" class="petit" aria-haspopup="true" title="Enlever d'un coup les flashs, le flou, le zoom ou les couleurs"><i data-i="calmer"></i>Calmer</button>
+      <span class="vide"></span>
+      <span id="etat-cache"></span>
+      <button class="petit" id="graphe-b" aria-pressed="false" title="Courbes des images clés : voir et régler le mouvement"><i data-i="courbe"></i>Courbes</button>
+      <button class="ico" id="tout" title="Voir tout le clip" aria-label="Voir tout le clip"><i data-i="ajuster"></i></button>
+      <i data-i="loupe"></i><input type="range" id="zoom" min="0" max="100" aria-label="Zoom de la timeline">
+    </div>
+    <div id="tl-noms"><div class="fixe"><span style="height:24px">Temps</span><span style="height:46px"><i data-i="note"></i><b id="nom-son">Son</b><button id="amp" title="Agrandir la forme du son">x1</button></span><span style="height:62px"><i data-i="film"></i>Vidéo</span></div><div id="tl-noms-calques"></div></div>
+    <div id="graphe" tabindex="-1" hidden><div id="g-noms"></div><div id="g-vue"><svg></svg></div></div>
+    <div id="tl-vue">
+      <div id="tl-corps"><div id="tl-dedans">
+        <div id="tl-haut"><canvas id="tl-regle"></canvas><div id="tl-plans"></div></div>
+        <div id="tl-calques"></div>
+      </div></div>
+      <div id="tete"><i></i></div><div id="aimantee"></div><div id="duree-geste"></div>
+    </div>
+  </section>
+</div>
+<div id="guide-rond" hidden></div><div id="guide" role="status" hidden></div>
+<div id="flottant"></div><div id="voile" hidden></div><div id="toasts" role="alert"></div>
+<input type="file" id="f-son" accept="audio/*" hidden><input type="file" id="f-videos" accept="video/*,image/*" multiple hidden>
+<input type="file" id="f-lut" accept=".cube" multiple hidden>
+<audio id="audio" preload="auto"></audio>
+<script type="module" src="app.js"></script>
+<script type="module" src="accueil.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+GRYZZZ PRODUCTION
+
+INSTALLER (Mac avec puce Apple M, macOS 13 ou plus, Internet)
+1. Ferme l'app si elle est ouverte.
+2. Ouvre l'app Terminal. Ecris :  bash   puis un espace.
+3. Glisse le fichier Installer.command dans la fenetre, puis Entree.
+L'app remplace Impact Studio. Tes projets sont gardes.
+
+TRAVAILLER
+1. Depose une video. Une seule suffit, la musique est facultative.
+2. Onglet Modeles : choisis un montage tout pret, copie le rythme d'un clip que tu aimes, ou garde ton propre style.
+   Mon IA : donne-lui des clips que tu aimes, elle apprend leur facon de monter et remonte tes videos pareil.
+   Elle garde seulement des mesures, jamais les images ni la musique.
+   Bibliotheque : range tes logos, sons, titres et couleurs pour tous tes projets.
+3. Ou fais tout toi-meme : coupe, deplace, supprime sur la timeline.
+4. Clique sur un plan pour regler sa vitesse, son son, ses couleurs et son cadre.
+5. A gauche : transitions, effets, looks, titres, formes, spectre, objets 3D, VFX, sons, textes.
+6. Clique sur un texte ou un objet pour l'animer ou le coller a un point de l'image.
+7. Voix : enregistre-toi par-dessus. La premiere fois, macOS demande l'autorisation du micro.
+8. Sous-titres automatiques : menu Textes. La premiere fois, l'app telecharge 560 Mo. Relis toujours le texte.
+9. Exporter : la video va dans Films > Gryzzz Production. "Pret a poster" ajoute la miniature.
+Cmd+K : cherche n'importe quel outil ou effet.
+Le bouton ? relance le guide et montre les raccourcis.
+
+FLASHS : previens ton public, ou evite-les (epilepsie).
+
+Credits : Robust Video Matting (GPL-3.0, telecharge au premier usage), U2-Net (Apache 2.0), sherpa-onnx (Apache 2.0), Whisper (MIT), polices OFL.

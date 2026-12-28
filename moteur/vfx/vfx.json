@@ -1,0 +1,164 @@
+{
+ "etincelles": {
+  "titre": "Étincelles",
+  "images": 60,
+  "boucle": false,
+  "plein": false
+ },
+ "impact": {
+  "titre": "Impact",
+  "images": 26,
+  "boucle": false,
+  "plein": false
+ },
+ "explosion": {
+  "titre": "Explosion",
+  "images": 80,
+  "boucle": false,
+  "plein": false
+ },
+ "flammes": {
+  "titre": "Flammes",
+  "images": 75,
+  "boucle": true,
+  "plein": true
+ },
+ "eclairs": {
+  "titre": "Éclairs",
+  "images": 40,
+  "boucle": false,
+  "plein": false
+ },
+ "braises": {
+  "titre": "Braises",
+  "images": 125,
+  "boucle": true,
+  "plein": true
+ },
+ "pluie": {
+  "titre": "Pluie",
+  "images": 50,
+  "boucle": true,
+  "plein": true
+ },
+ "poussiere": {
+  "titre": "Poussière",
+  "images": 150,
+  "boucle": true,
+  "plein": true
+ },
+ "fumigene": {
+  "titre": "Fumigène",
+  "images": 110,
+  "boucle": false,
+  "plein": false
+ },
+ "billets": {
+  "titre": "Pluie de billets",
+  "images": 100,
+  "boucle": true,
+  "plein": true
+ },
+ "glitch": {
+  "titre": "Glitch",
+  "images": 16,
+  "boucle": false,
+  "plein": true
+ },
+ "rayons": {
+  "titre": "Rayons de phares",
+  "images": 100,
+  "boucle": false,
+  "plein": true
+ },
+ "confettis": {
+  "titre": "Confettis or",
+  "images": 100,
+  "boucle": false,
+  "plein": true
+ },
+ "eclairs_verts": {
+  "titre": "Éclairs verts",
+  "images": 40,
+  "boucle": false,
+  "plein": false
+ },
+ "fumee_dense": {
+  "titre": "Fumée épaisse",
+  "images": 150,
+  "boucle": true,
+  "plein": true
+ },
+ "pluie_etincelles": {
+  "titre": "Pluie d'étincelles",
+  "images": 100,
+  "boucle": true,
+  "plein": true
+ },
+ "onde_de_choc": {
+  "titre": "Onde de choc",
+  "images": 32,
+  "boucle": false,
+  "plein": false
+ },
+ "lucioles": {
+  "titre": "Lucioles vertes",
+  "images": 150,
+  "boucle": true,
+  "plein": true
+ },
+ "flammes_vertes": {
+  "titre": "Flammes vertes",
+  "images": 75,
+  "boucle": true,
+  "plein": true
+ },
+ "eclats_verre": {
+  "titre": "Éclats de verre",
+  "images": 55,
+  "boucle": false,
+  "plein": false
+ },
+ "trainees_lumiere": {
+  "titre": "Traînées de lumière",
+  "images": 80,
+  "boucle": true,
+  "plein": true
+ },
+ "brouillard_sol": {
+  "titre": "Brouillard au sol",
+  "images": 150,
+  "boucle": true,
+  "plein": true
+ },
+ "lasers": {
+  "titre": "Lasers de concert",
+  "images": 100,
+  "boucle": true,
+  "plein": true
+ },
+ "neige": {
+  "titre": "Neige",
+  "images": 125,
+  "boucle": true,
+  "plein": true
+ },
+ "griffes_lumiere": {
+  "titre": "Coup de griffes lumineux",
+  "images": 34,
+  "boucle": false,
+  "plein": false
+ },
+ "anneau_energie": {
+  "titre": "Anneau d'énergie",
+  "images": 100,
+  "boucle": true,
+  "plein": false
+ },
+ "bokeh": {
+  "titre": "Bulles de lumière",
+  "images": 150,
+  "boucle": true,
+  "plein": true
+ }
+}

@@ -1,0 +1,1254 @@
+{
+ "id": "sport",
+ "nom": "Sport",
+ "famille": "Prêts",
+ "description": "Compte à rebours, ralentis sur les gestes, énergie.",
+ "fixe": true,
+ "duree": 20.8,
+ "nb_plans": 14,
+ "format": null,
+ "plans": [
+  {
+   "n": 75,
+   "entree": "sec",
+   "sortie": null,
+   "effets": [
+    {
+     "nom": "tremblement",
+     "force": 0.4
+    }
+   ],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": 0,
+    "saturation": -14,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 30,
+    "vignette": 0,
+    "grain": 0,
+    "roues": {
+     "ombres": [
+      -22,
+      0,
+      34
+     ],
+     "moyens": [
+      -14,
+      2,
+      18
+     ],
+     "hautes": [
+      6,
+      4,
+      -2
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       0.19
+      ],
+      [
+       0.5,
+       0.52
+      ],
+      [
+       0.75,
+       0.83
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.05,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 20,
+   "entree": "flash",
+   "sortie": null,
+   "effets": [],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": 0,
+    "saturation": -14,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 30,
+    "vignette": 0,
+    "grain": 0,
+    "roues": {
+     "ombres": [
+      -22,
+      0,
+      34
+     ],
+     "moyens": [
+      -14,
+      2,
+      18
+     ],
+     "hautes": [
+      6,
+      4,
+      -2
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       0.19
+      ],
+      [
+       0.5,
+       0.52
+      ],
+      [
+       0.75,
+       0.83
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.2,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 20,
+   "entree": "sec",
+   "sortie": null,
+   "effets": [],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": 0,
+    "saturation": -14,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 30,
+    "vignette": 0,
+    "grain": 0,
+    "roues": {
+     "ombres": [
+      -22,
+      0,
+      34
+     ],
+     "moyens": [
+      -14,
+      2,
+      18
+     ],
+     "hautes": [
+      6,
+      4,
+      -2
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       0.19
+      ],
+      [
+       0.5,
+       0.52
+      ],
+      [
+       0.75,
+       0.83
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.05,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 40,
+   "entree": "sec",
+   "sortie": null,
+   "effets": [],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": 0,
+    "saturation": -14,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 30,
+    "vignette": 0,
+    "grain": 0,
+    "roues": {
+     "ombres": [
+      -22,
+      0,
+      34
+     ],
+     "moyens": [
+      -14,
+      2,
+      18
+     ],
+     "hautes": [
+      6,
+      4,
+      -2
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       0.19
+      ],
+      [
+       0.5,
+       0.52
+      ],
+      [
+       0.75,
+       0.83
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": "coup",
+   "miroir": false,
+   "z": 1.3,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 20,
+   "entree": "sec",
+   "sortie": null,
+   "effets": [],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": 0,
+    "saturation": -14,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 30,
+    "vignette": 0,
+    "grain": 0,
+    "roues": {
+     "ombres": [
+      -22,
+      0,
+      34
+     ],
+     "moyens": [
+      -14,
+      2,
+      18
+     ],
+     "hautes": [
+      6,
+      4,
+      -2
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       0.19
+      ],
+      [
+       0.5,
+       0.52
+      ],
+      [
+       0.75,
+       0.83
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.1,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 20,
+   "entree": "sec",
+   "sortie": null,
+   "effets": [],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": 0,
+    "saturation": -14,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 30,
+    "vignette": 0,
+    "grain": 0,
+    "roues": {
+     "ombres": [
+      -22,
+      0,
+      34
+     ],
+     "moyens": [
+      -14,
+      2,
+      18
+     ],
+     "hautes": [
+      6,
+      4,
+      -2
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       0.19
+      ],
+      [
+       0.5,
+       0.52
+      ],
+      [
+       0.75,
+       0.83
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.35,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 40,
+   "entree": "traverse",
+   "sortie": null,
+   "effets": [],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": 0,
+    "saturation": -14,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 30,
+    "vignette": 0,
+    "grain": 0,
+    "roues": {
+     "ombres": [
+      -22,
+      0,
+      34
+     ],
+     "moyens": [
+      -14,
+      2,
+      18
+     ],
+     "hautes": [
+      6,
+      4,
+      -2
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       0.19
+      ],
+      [
+       0.5,
+       0.52
+      ],
+      [
+       0.75,
+       0.83
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.05,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 40,
+   "entree": "sec",
+   "sortie": null,
+   "effets": [
+    {
+     "nom": "pulsation",
+     "force": 0.4
+    }
+   ],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": 0,
+    "saturation": -14,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 30,
+    "vignette": 0,
+    "grain": 0,
+    "roues": {
+     "ombres": [
+      -22,
+      0,
+      34
+     ],
+     "moyens": [
+      -14,
+      2,
+      18
+     ],
+     "hautes": [
+      6,
+      4,
+      -2
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       0.19
+      ],
+      [
+       0.5,
+       0.52
+      ],
+      [
+       0.75,
+       0.83
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": "arrivee",
+   "miroir": false,
+   "z": 1.2,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 20,
+   "entree": "sec",
+   "sortie": null,
+   "effets": [],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": 0,
+    "saturation": -14,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 30,
+    "vignette": 0,
+    "grain": 0,
+    "roues": {
+     "ombres": [
+      -22,
+      0,
+      34
+     ],
+     "moyens": [
+      -14,
+      2,
+      18
+     ],
+     "hautes": [
+      6,
+      4,
+      -2
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       0.19
+      ],
+      [
+       0.5,
+       0.52
+      ],
+      [
+       0.75,
+       0.83
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.05,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 20,
+   "entree": "sec",
+   "sortie": null,
+   "effets": [],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": 0,
+    "saturation": -14,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 30,
+    "vignette": 0,
+    "grain": 0,
+    "roues": {
+     "ombres": [
+      -22,
+      0,
+      34
+     ],
+     "moyens": [
+      -14,
+      2,
+      18
+     ],
+     "hautes": [
+      6,
+      4,
+      -2
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       0.19
+      ],
+      [
+       0.5,
+       0.52
+      ],
+      [
+       0.75,
+       0.83
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.3,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 40,
+   "entree": "eclats",
+   "sortie": null,
+   "effets": [],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": 0,
+    "saturation": -14,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 30,
+    "vignette": 0,
+    "grain": 0,
+    "roues": {
+     "ombres": [
+      -22,
+      0,
+      34
+     ],
+     "moyens": [
+      -14,
+      2,
+      18
+     ],
+     "hautes": [
+      6,
+      4,
+      -2
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       0.19
+      ],
+      [
+       0.5,
+       0.52
+      ],
+      [
+       0.75,
+       0.83
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.1,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 60,
+   "entree": "sec",
+   "sortie": null,
+   "effets": [],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": 0,
+    "saturation": -14,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 30,
+    "vignette": 0,
+    "grain": 0,
+    "roues": {
+     "ombres": [
+      -22,
+      0,
+      34
+     ],
+     "moyens": [
+      -14,
+      2,
+      18
+     ],
+     "hautes": [
+      6,
+      4,
+      -2
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       0.19
+      ],
+      [
+       0.5,
+       0.52
+      ],
+      [
+       0.75,
+       0.83
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   },
+   "vitesse": 0.4,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.25,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 40,
+   "entree": "flash",
+   "sortie": null,
+   "effets": [],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": 0,
+    "saturation": -14,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 30,
+    "vignette": 0,
+    "grain": 0,
+    "roues": {
+     "ombres": [
+      -22,
+      0,
+      34
+     ],
+     "moyens": [
+      -14,
+      2,
+      18
+     ],
+     "hautes": [
+      6,
+      4,
+      -2
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       0.19
+      ],
+      [
+       0.5,
+       0.52
+      ],
+      [
+       0.75,
+       0.83
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": "coup",
+   "miroir": false,
+   "z": 1.05,
+   "pousse": 1,
+   "pulses": false
+  },
+  {
+   "n": 65,
+   "entree": "sec",
+   "sortie": "aspire",
+   "effets": [],
+   "lumieres": [],
+   "style": "naturel",
+   "force": 0.0,
+   "couleur": {
+    "lumiere": 0,
+    "contraste": 0,
+    "saturation": -14,
+    "temperature": 0,
+    "teinte": 0,
+    "ombres": 0,
+    "hautes": 0,
+    "nettete": 30,
+    "vignette": 0,
+    "grain": 0,
+    "roues": {
+     "ombres": [
+      -22,
+      0,
+      34
+     ],
+     "moyens": [
+      -14,
+      2,
+      18
+     ],
+     "hautes": [
+      6,
+      4,
+      -2
+     ]
+    },
+    "courbes": {
+     "m": [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       0.19
+      ],
+      [
+       0.5,
+       0.52
+      ],
+      [
+       0.75,
+       0.83
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   },
+   "vitesse": 1.0,
+   "rampe": null,
+   "miroir": false,
+   "z": 1.0,
+   "pousse": 1,
+   "pulses": false
+  }
+ ],
+ "calques": [
+  {
+   "genre": "forme",
+   "forme": "cercle",
+   "l": 0.5,
+   "h": 0.5,
+   "x": 0.5,
+   "y": 0.47,
+   "a": 0,
+   "b": 25,
+   "couleur": [
+    124,
+    255,
+    43
+   ],
+   "couleur2": null,
+   "coins": 0.0,
+   "epaisseur": 0.045,
+   "anim_e": {
+    "nom": "dezoom",
+    "duree": 9
+   },
+   "anim_s": {
+    "nom": "fondu",
+    "duree": 5
+   },
+   "taille": 1.0,
+   "rot": 0,
+   "groupe": "g1"
+  },
+  {
+   "genre": "texte",
+   "police": "anton",
+   "x": 0.5,
+   "y": 0.468,
+   "a": 0,
+   "b": 25,
+   "couleur": [
+    255,
+    255,
+    255
+   ],
+   "couleur2": null,
+   "contour": 0.0,
+   "ombre": 0.7,
+   "fond_texte": null,
+   "animation": "aucune",
+   "alignement": "centre",
+   "anim_e": {
+    "nom": "impact",
+    "duree": 7
+   },
+   "anim_s": {
+    "nom": "zoom",
+    "duree": 5
+   },
+   "taille": 1.8234,
+   "rot": 0,
+   "texte": "3",
+   "groupe": "g1"
+  },
+  {
+   "genre": "forme",
+   "forme": "cercle",
+   "l": 0.5,
+   "h": 0.5,
+   "x": 0.5,
+   "y": 0.47,
+   "a": 25,
+   "b": 50,
+   "couleur": [
+    124,
+    255,
+    43
+   ],
+   "couleur2": null,
+   "coins": 0.0,
+   "epaisseur": 0.045,
+   "anim_e": {
+    "nom": "dezoom",
+    "duree": 9
+   },
+   "anim_s": {
+    "nom": "fondu",
+    "duree": 5
+   },
+   "taille": 1.0,
+   "rot": 0,
+   "groupe": "g1"
+  },
+  {
+   "genre": "texte",
+   "police": "anton",
+   "x": 0.5,
+   "y": 0.468,
+   "a": 25,
+   "b": 50,
+   "couleur": [
+    255,
+    255,
+    255
+   ],
+   "couleur2": null,
+   "contour": 0.0,
+   "ombre": 0.7,
+   "fond_texte": null,
+   "animation": "aucune",
+   "alignement": "centre",
+   "anim_e": {
+    "nom": "impact",
+    "duree": 7
+   },
+   "anim_s": {
+    "nom": "zoom",
+    "duree": 5
+   },
+   "taille": 1.8234,
+   "rot": 0,
+   "texte": "2",
+   "groupe": "g1"
+  },
+  {
+   "genre": "forme",
+   "forme": "cercle",
+   "l": 0.5,
+   "h": 0.5,
+   "x": 0.5,
+   "y": 0.47,
+   "a": 50,
+   "b": 75,
+   "couleur": [
+    255,
+    255,
+    255
+   ],
+   "couleur2": null,
+   "coins": 0.0,
+   "epaisseur": 0.045,
+   "anim_e": {
+    "nom": "dezoom",
+    "duree": 9
+   },
+   "anim_s": {
+    "nom": "fondu",
+    "duree": 5
+   },
+   "taille": 1.0,
+   "rot": 0,
+   "groupe": "g1"
+  },
+  {
+   "genre": "texte",
+   "police": "anton",
+   "x": 0.5,
+   "y": 0.468,
+   "a": 50,
+   "b": 75,
+   "couleur": [
+    124,
+    255,
+    43
+   ],
+   "couleur2": null,
+   "contour": 0.0,
+   "ombre": 0.7,
+   "fond_texte": null,
+   "animation": "aucune",
+   "alignement": "centre",
+   "anim_e": {
+    "nom": "impact",
+    "duree": 7
+   },
+   "anim_s": {
+    "nom": "zoom",
+    "duree": 5
+   },
+   "taille": 1.8234,
+   "rot": 0,
+   "texte": "1",
+   "groupe": "g1"
+  },
+  {
+   "genre": "texte",
+   "police": "anton",
+   "x": 0.5,
+   "y": 0.425,
+   "a": 280,
+   "b": 350,
+   "couleur": [
+    255,
+    255,
+    255
+   ],
+   "couleur2": null,
+   "contour": 0.0,
+   "ombre": 0.8,
+   "fond_texte": null,
+   "animation": "aucune",
+   "alignement": "centre",
+   "anim_e": {
+    "nom": "impact",
+    "duree": 7
+   },
+   "anim_s": {
+    "nom": "gauche",
+    "duree": 7
+   },
+   "taille": 1.1571,
+   "rot": 0,
+   "texte": "JAMAIS",
+   "groupe": "g2"
+  },
+  {
+   "genre": "texte",
+   "police": "anton",
+   "x": 0.5,
+   "y": 0.545,
+   "a": 294,
+   "b": 350,
+   "couleur": [
+    124,
+    255,
+    43
+   ],
+   "couleur2": null,
+   "contour": 0.0,
+   "ombre": 0.9,
+   "fond_texte": null,
+   "animation": "aucune",
+   "alignement": "centre",
+   "anim_b": {
+    "nom": "tremble",
+    "force": 0.25
+   },
+   "anim_e": {
+    "nom": "impact",
+    "duree": 8
+   },
+   "anim_s": {
+    "nom": "droite",
+    "duree": 7
+   },
+   "taille": 2.1039,
+   "rot": 0,
+   "texte": "ASSIS",
+   "groupe": "g2"
+  }
+ ],
+ "sons": [
+  {
+   "nom": "impact_sec",
+   "a": 0,
+   "volume": 0.6
+  },
+  {
+   "nom": "impact_sec",
+   "a": 25,
+   "volume": 0.6
+  },
+  {
+   "nom": "impact_sec",
+   "a": 50,
+   "volume": 0.6
+  },
+  {
+   "nom": "impact_grave",
+   "a": 75,
+   "volume": 0.7
+  },
+  {
+   "nom": "foule_acclame",
+   "a": 301,
+   "volume": 0.4
+  },
+  {
+   "nom": "coeur",
+   "a": 360,
+   "volume": 0.6
+  }
+ ]
+}

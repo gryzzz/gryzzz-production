@@ -1,0 +1,2237 @@
+[
+ {
+  "id": "clip_net",
+  "nom": "Net et punchy",
+  "famille": "Clip",
+  "couleur": {
+   "lumiere": 6,
+   "contraste": 0,
+   "saturation": 14,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 35,
+   "vignette": 0,
+   "grain": 0,
+   "courbes": {
+    "m": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.19
+     ],
+     [
+      0.5,
+      0.52
+     ],
+     [
+      0.75,
+      0.83
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "clip_bleu_acier",
+  "nom": "Bleu acier",
+  "famille": "Clip",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": -14,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 30,
+   "vignette": 0,
+   "grain": 0,
+   "roues": {
+    "ombres": [
+     -22,
+     0,
+     34
+    ],
+    "moyens": [
+     -14,
+     2,
+     18
+    ],
+    "hautes": [
+     6,
+     4,
+     -2
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.19
+     ],
+     [
+      0.5,
+      0.52
+     ],
+     [
+      0.75,
+      0.83
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "clip_vert_toxique",
+  "nom": "Vert toxique",
+  "famille": "Clip",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": 8,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 25,
+   "grain": 0,
+   "roues": {
+    "ombres": [
+     -22,
+     20,
+     -10
+    ],
+    "moyens": [
+     -24,
+     30,
+     -26
+    ],
+    "hautes": [
+     4,
+     20,
+     -30
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.19
+     ],
+     [
+      0.5,
+      0.52
+     ],
+     [
+      0.75,
+      0.83
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "clip_rouge_drill",
+  "nom": "Rouge drill",
+  "famille": "Clip",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": -6,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 20,
+   "vignette": 30,
+   "grain": 0,
+   "roues": {
+    "ombres": [
+     18,
+     -18,
+     -14
+    ],
+    "moyens": [
+     34,
+     -18,
+     -16
+    ],
+    "hautes": [
+     22,
+     -6,
+     -14
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.19
+     ],
+     [
+      0.5,
+      0.52
+     ],
+     [
+      0.75,
+      0.83
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "clip_rose_sucre",
+  "nom": "Rose sucré",
+  "famille": "Clip",
+  "couleur": {
+   "lumiere": 8,
+   "contraste": 0,
+   "saturation": 12,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 0,
+   "grain": 0,
+   "roues": {
+    "ombres": [
+     20,
+     -6,
+     34
+    ],
+    "moyens": [
+     24,
+     -10,
+     18
+    ],
+    "hautes": [
+     14,
+     4,
+     14
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0.07
+     ],
+     [
+      0.25,
+      0.25
+     ],
+     [
+      0.6,
+      0.64
+     ],
+     [
+      1,
+      0.94
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "clip_glace",
+  "nom": "Glacé",
+  "famille": "Clip",
+  "couleur": {
+   "lumiere": 8,
+   "contraste": 0,
+   "saturation": -22,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 25,
+   "vignette": 0,
+   "grain": 0,
+   "roues": {
+    "ombres": [
+     -10,
+     8,
+     26
+    ],
+    "moyens": [
+     -20,
+     6,
+     26
+    ],
+    "hautes": [
+     -10,
+     10,
+     22
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0.02
+     ],
+     [
+      0.3,
+      0.33
+     ],
+     [
+      0.7,
+      0.8
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "clip_luxe",
+  "nom": "Luxe crème",
+  "famille": "Clip",
+  "couleur": {
+   "lumiere": 6,
+   "contraste": 0,
+   "saturation": -18,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 15,
+   "vignette": 0,
+   "grain": 0,
+   "roues": {
+    "ombres": [
+     4,
+     0,
+     -4
+    ],
+    "moyens": [
+     10,
+     6,
+     -6
+    ],
+    "hautes": [
+     10,
+     6,
+     -10
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0.07
+     ],
+     [
+      0.25,
+      0.25
+     ],
+     [
+      0.6,
+      0.64
+     ],
+     [
+      1,
+      0.94
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "cine_sarcelle",
+  "nom": "Sarcelle et peau",
+  "famille": "Cinéma",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": 6,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 0,
+   "grain": 0,
+   "roues": {
+    "ombres": [
+     -26,
+     8,
+     26
+    ],
+    "moyens": [
+     8,
+     0,
+     -6
+    ],
+    "hautes": [
+     20,
+     6,
+     -18
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.19
+     ],
+     [
+      0.5,
+      0.52
+     ],
+     [
+      0.75,
+      0.83
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "cine_thriller",
+  "nom": "Thriller froid",
+  "famille": "Cinéma",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": -34,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 35,
+   "grain": 0,
+   "roues": {
+    "ombres": [
+     -14,
+     4,
+     18
+    ],
+    "moyens": [
+     -10,
+     6,
+     10
+    ],
+    "hautes": [
+     -4,
+     4,
+     2
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.17
+     ],
+     [
+      0.5,
+      0.45
+     ],
+     [
+      1,
+      0.93
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "cine_desert",
+  "nom": "Désert pâle",
+  "famille": "Cinéma",
+  "couleur": {
+   "lumiere": 6,
+   "contraste": 0,
+   "saturation": -24,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 0,
+   "grain": 0,
+   "roues": {
+    "ombres": [
+     6,
+     2,
+     -4
+    ],
+    "moyens": [
+     14,
+     8,
+     -16
+    ],
+    "hautes": [
+     10,
+     8,
+     -8
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0.07
+     ],
+     [
+      0.25,
+      0.25
+     ],
+     [
+      0.6,
+      0.64
+     ],
+     [
+      1,
+      0.94
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "cine_foret",
+  "nom": "Forêt",
+  "famille": "Cinéma",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": -12,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 22,
+   "grain": 0,
+   "roues": {
+    "ombres": [
+     -14,
+     8,
+     -2
+    ],
+    "moyens": [
+     -8,
+     12,
+     -10
+    ],
+    "hautes": [
+     10,
+     10,
+     -12
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.19
+     ],
+     [
+      0.5,
+      0.52
+     ],
+     [
+      0.75,
+      0.83
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "cine_hiver",
+  "nom": "Hiver",
+  "famille": "Cinéma",
+  "couleur": {
+   "lumiere": 8,
+   "contraste": 0,
+   "saturation": -36,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 0,
+   "grain": 0,
+   "roues": {
+    "ombres": [
+     2,
+     6,
+     24
+    ],
+    "moyens": [
+     -8,
+     2,
+     12
+    ],
+    "hautes": [
+     4,
+     6,
+     12
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0.12
+     ],
+     [
+      0.3,
+      0.31
+     ],
+     [
+      0.7,
+      0.72
+     ],
+     [
+      1,
+      0.9
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "cine_royal",
+  "nom": "Bleu royal",
+  "famille": "Cinéma",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": 4,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 20,
+   "grain": 0,
+   "roues": {
+    "ombres": [
+     -10,
+     -10,
+     44
+    ],
+    "moyens": [
+     -6,
+     -4,
+     16
+    ],
+    "hautes": [
+     12,
+     8,
+     -10
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.19
+     ],
+     [
+      0.5,
+      0.52
+     ],
+     [
+      0.75,
+      0.83
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "cine_doux",
+  "nom": "Pastel doux",
+  "famille": "Cinéma",
+  "couleur": {
+   "lumiere": 10,
+   "contraste": -8,
+   "saturation": -10,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 0,
+   "grain": 0,
+   "roues": {
+    "ombres": [
+     10,
+     8,
+     16
+    ],
+    "moyens": [
+     6,
+     2,
+     4
+    ],
+    "hautes": [
+     6,
+     2,
+     4
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0.12
+     ],
+     [
+      0.3,
+      0.31
+     ],
+     [
+      0.7,
+      0.72
+     ],
+     [
+      1,
+      0.9
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "cine_blockbuster",
+  "nom": "Grand spectacle",
+  "famille": "Cinéma",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": 16,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 35,
+   "vignette": 25,
+   "grain": 0,
+   "roues": {
+    "ombres": [
+     -34,
+     4,
+     30
+    ],
+    "moyens": [
+     4,
+     0,
+     2
+    ],
+    "hautes": [
+     18,
+     8,
+     -16
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0
+     ],
+     [
+      0.22,
+      0.12
+     ],
+     [
+      0.5,
+      0.54
+     ],
+     [
+      0.78,
+      0.9
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "nuit_americaine",
+  "nom": "Nuit américaine",
+  "famille": "Nuit",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": -22,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 30,
+   "grain": 0,
+   "roues": {
+    "ombres": [
+     -14,
+     -4,
+     22
+    ],
+    "moyens": [
+     -34,
+     -10,
+     28
+    ],
+    "hautes": [
+     -26,
+     -4,
+     14
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0
+     ],
+     [
+      0.3,
+      0.15
+     ],
+     [
+      0.7,
+      0.48
+     ],
+     [
+      1,
+      0.8
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "nuit_neon",
+  "nom": "Néons roses",
+  "famille": "Nuit",
+  "couleur": {
+   "lumiere": 6,
+   "contraste": 0,
+   "saturation": 26,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 0,
+   "grain": 0,
+   "roues": {
+    "ombres": [
+     4,
+     -22,
+     46
+    ],
+    "moyens": [
+     20,
+     -20,
+     26
+    ],
+    "hautes": [
+     10,
+     6,
+     18
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.19
+     ],
+     [
+      0.5,
+      0.52
+     ],
+     [
+      0.75,
+      0.83
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "nuit_cyan",
+  "nom": "Cyan de minuit",
+  "famille": "Nuit",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": 10,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 0,
+   "grain": 0,
+   "roues": {
+    "ombres": [
+     -34,
+     14,
+     34
+    ],
+    "moyens": [
+     -30,
+     14,
+     20
+    ],
+    "hautes": [
+     -10,
+     14,
+     10
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.19
+     ],
+     [
+      0.5,
+      0.52
+     ],
+     [
+      0.75,
+      0.83
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "nuit_sodium",
+  "nom": "Lampadaire",
+  "famille": "Nuit",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": -20,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 28,
+   "grain": 0,
+   "roues": {
+    "ombres": [
+     2,
+     -2,
+     -16
+    ],
+    "moyens": [
+     18,
+     14,
+     -34
+    ],
+    "hautes": [
+     16,
+     14,
+     -26
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.19
+     ],
+     [
+      0.5,
+      0.52
+     ],
+     [
+      0.75,
+      0.83
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "nuit_propre",
+  "nom": "Nuit nettoyée",
+  "famille": "Nuit",
+  "couleur": {
+   "lumiere": 12,
+   "contraste": 0,
+   "saturation": 8,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 25,
+   "vignette": 0,
+   "grain": 0,
+   "roues": {
+    "ombres": [
+     -4,
+     0,
+     6
+    ],
+    "moyens": [
+     0,
+     0,
+     0
+    ],
+    "hautes": [
+     0,
+     0,
+     0
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0
+     ],
+     [
+      0.12,
+      0.14
+     ],
+     [
+      0.35,
+      0.47
+     ],
+     [
+      0.7,
+      0.8
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "nuit_violette",
+  "nom": "Minuit violet",
+  "famille": "Nuit",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": 0,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 28,
+   "grain": 0,
+   "roues": {
+    "ombres": [
+     10,
+     -22,
+     38
+    ],
+    "moyens": [
+     12,
+     -22,
+     30
+    ],
+    "hautes": [
+     8,
+     -4,
+     14
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.19
+     ],
+     [
+      0.5,
+      0.52
+     ],
+     [
+      0.75,
+      0.83
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "nuit_emeraude",
+  "nom": "Émeraude",
+  "famille": "Nuit",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": 6,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 25,
+   "grain": 0,
+   "roues": {
+    "ombres": [
+     -30,
+     18,
+     6
+    ],
+    "moyens": [
+     -26,
+     18,
+     4
+    ],
+    "hautes": [
+     4,
+     14,
+     -6
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0
+     ],
+     [
+      0.22,
+      0.12
+     ],
+     [
+      0.5,
+      0.54
+     ],
+     [
+      0.78,
+      0.9
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "vint_70",
+  "nom": "Années 70",
+  "famille": "Vintage",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": -14,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 20,
+   "grain": 35,
+   "roues": {
+    "ombres": [
+     18,
+     8,
+     -10
+    ],
+    "moyens": [
+     16,
+     8,
+     -20
+    ],
+    "hautes": [
+     4,
+     6,
+     -26
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0.12
+     ],
+     [
+      0.3,
+      0.31
+     ],
+     [
+      0.7,
+      0.72
+     ],
+     [
+      1,
+      0.9
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "vint_polar",
+  "nom": "Tirage instantané",
+  "famille": "Vintage",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": -20,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 30,
+   "grain": 20,
+   "roues": {
+    "ombres": [
+     -4,
+     12,
+     20
+    ],
+    "moyens": [
+     12,
+     4,
+     -8
+    ],
+    "hautes": [
+     12,
+     12,
+     -14
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0.14
+     ],
+     [
+      0.3,
+      0.34
+     ],
+     [
+      0.7,
+      0.77
+     ],
+     [
+      1,
+      0.95
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "vint_vhs",
+  "nom": "Cassette 90",
+  "famille": "Vintage",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": -10,
+   "saturation": 20,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 0,
+   "grain": 30,
+   "roues": {
+    "ombres": [
+     14,
+     -10,
+     26
+    ],
+    "moyens": [
+     -4,
+     6,
+     6
+    ],
+    "hautes": [
+     6,
+     12,
+     -8
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0.07
+     ],
+     [
+      0.25,
+      0.25
+     ],
+     [
+      0.6,
+      0.64
+     ],
+     [
+      1,
+      0.94
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "vint_croise",
+  "nom": "Développement croisé",
+  "famille": "Vintage",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": 12,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 0,
+   "grain": 12,
+   "courbes": {
+    "r": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.14
+     ],
+     [
+      0.75,
+      0.9
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "g": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.19
+     ],
+     [
+      0.75,
+      0.86
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "b": [
+     [
+      0,
+      0.2
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      1,
+      0.76
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "vint_sepia",
+  "nom": "Sépia",
+  "famille": "Vintage",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": 0,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 0,
+   "grain": 30,
+   "roues": {
+    "ombres": [
+     6,
+     2,
+     4
+    ],
+    "moyens": [
+     20,
+     10,
+     -8
+    ],
+    "hautes": [
+     4,
+     3,
+     -10
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0.09
+     ],
+     [
+      0.25,
+      0.33
+     ],
+     [
+      0.6,
+      0.72
+     ],
+     [
+      1,
+      0.95
+     ]
+    ]
+   }
+  },
+  "style": "noirblanc",
+  "force": 1.0
+ },
+ {
+  "id": "vint_kiosque",
+  "nom": "Vieux magazine",
+  "famille": "Vintage",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": 6,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 0,
+   "grain": 18,
+   "roues": {
+    "ombres": [
+     22,
+     4,
+     8
+    ],
+    "moyens": [
+     6,
+     4,
+     -10
+    ],
+    "hautes": [
+     0,
+     6,
+     -18
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0.1
+     ],
+     [
+      0.3,
+      0.27
+     ],
+     [
+      0.7,
+      0.78
+     ],
+     [
+      1,
+      0.93
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "vint_delave",
+  "nom": "Délavé",
+  "famille": "Vintage",
+  "couleur": {
+   "lumiere": 4,
+   "contraste": 0,
+   "saturation": -42,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 0,
+   "grain": 22,
+   "roues": {
+    "ombres": [
+     8,
+     12,
+     18
+    ],
+    "moyens": [
+     0,
+     0,
+     0
+    ],
+    "hautes": [
+     0,
+     0,
+     0
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0.17
+     ],
+     [
+      0.4,
+      0.45
+     ],
+     [
+      1,
+      0.88
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "nb_pur",
+  "nom": "Noir et blanc pur",
+  "famille": "Noir et blanc",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": -100,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 30,
+   "vignette": 0,
+   "grain": 0,
+   "courbes": {
+    "m": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.19
+     ],
+     [
+      0.5,
+      0.52
+     ],
+     [
+      0.75,
+      0.83
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "nb_brutal",
+  "nom": "Noir brutal",
+  "famille": "Noir et blanc",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": -100,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 55,
+   "vignette": 30,
+   "grain": 25,
+   "courbes": {
+    "m": [
+     [
+      0,
+      0
+     ],
+     [
+      0.22,
+      0.05
+     ],
+     [
+      0.5,
+      0.56
+     ],
+     [
+      0.72,
+      0.94
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "nb_argent",
+  "nom": "Argentique",
+  "famille": "Noir et blanc",
+  "couleur": {
+   "lumiere": 6,
+   "contraste": 0,
+   "saturation": -100,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 20,
+   "grain": 55,
+   "courbes": {
+    "m": [
+     [
+      0,
+      0.07
+     ],
+     [
+      0.25,
+      0.25
+     ],
+     [
+      0.6,
+      0.64
+     ],
+     [
+      1,
+      0.94
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "nb_bleu",
+  "nom": "Noir et bleu",
+  "famille": "Noir et blanc",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": 0,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 0,
+   "grain": 0,
+   "roues": {
+    "ombres": [
+     -20,
+     0,
+     44
+    ],
+    "moyens": [
+     -22,
+     2,
+     34
+    ],
+    "hautes": [
+     -4,
+     2,
+     8
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0
+     ],
+     [
+      0.22,
+      0.24
+     ],
+     [
+      0.55,
+      0.66
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "style": "noirblanc",
+  "force": 1.0
+ },
+ {
+  "id": "nb_brume",
+  "nom": "Gris brume",
+  "famille": "Noir et blanc",
+  "couleur": {
+   "lumiere": 6,
+   "contraste": 0,
+   "saturation": -100,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 0,
+   "grain": 14,
+   "courbes": {
+    "m": [
+     [
+      0,
+      0.2
+     ],
+     [
+      0.4,
+      0.47
+     ],
+     [
+      1,
+      0.92
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "ext_solaire",
+  "nom": "Solarisé",
+  "famille": "Extrême",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": 30,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 0,
+   "grain": 0,
+   "courbes": {
+    "m": [
+     [
+      0,
+      0
+     ],
+     [
+      0.3,
+      0.62
+     ],
+     [
+      0.55,
+      0.88
+     ],
+     [
+      0.8,
+      0.45
+     ],
+     [
+      1,
+      0.15
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "ext_acide",
+  "nom": "Acide",
+  "famille": "Extrême",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": 30,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 0,
+   "grain": 0,
+   "roues": {
+    "ombres": [
+     10,
+     -26,
+     60
+    ],
+    "moyens": [
+     -30,
+     50,
+     -20
+    ],
+    "hautes": [
+     -20,
+     40,
+     -60
+    ]
+   },
+   "courbes": {
+    "m": [
+     [
+      0,
+      0
+     ],
+     [
+      0.22,
+      0.12
+     ],
+     [
+      0.5,
+      0.54
+     ],
+     [
+      0.78,
+      0.9
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "ext_negatif",
+  "nom": "Négatif",
+  "famille": "Extrême",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": 20,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 0,
+   "grain": 0,
+   "courbes": {
+    "m": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "ext_infrarouge",
+  "nom": "Infrarouge",
+  "famille": "Extrême",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": 30,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 20,
+   "grain": 0,
+   "courbes": {
+    "r": [
+     [
+      0,
+      0
+     ],
+     [
+      0.3,
+      0.55
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "g": [
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      0.28
+     ],
+     [
+      1,
+      0.86
+     ]
+    ],
+    "b": [
+     [
+      0,
+      0.05
+     ],
+     [
+      0.5,
+      0.5
+     ],
+     [
+      1,
+      0.9
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "ext_poison",
+  "nom": "Poison vert et violet",
+  "famille": "Extrême",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": -15,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 0,
+   "grain": 0,
+   "courbes": {
+    "m": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.19
+     ],
+     [
+      0.5,
+      0.52
+     ],
+     [
+      0.75,
+      0.83
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "r": [
+     [
+      0,
+      0.16
+     ],
+     [
+      0.45,
+      0.24
+     ],
+     [
+      1,
+      0.7
+     ]
+    ],
+    "g": [
+     [
+      0,
+      0
+     ],
+     [
+      0.45,
+      0.52
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "b": [
+     [
+      0,
+      0.3
+     ],
+     [
+      0.5,
+      0.28
+     ],
+     [
+      1,
+      0.5
+     ]
+    ]
+   }
+  },
+  "style": "naturel",
+  "force": 0.0
+ },
+ {
+  "id": "ext_sang",
+  "nom": "Tout en rouge",
+  "famille": "Extrême",
+  "couleur": {
+   "lumiere": 0,
+   "contraste": 0,
+   "saturation": 0,
+   "temperature": 0,
+   "teinte": 0,
+   "ombres": 0,
+   "hautes": 0,
+   "nettete": 0,
+   "vignette": 0,
+   "grain": 0,
+   "courbes": {
+    "r": [
+     [
+      0,
+      0.04
+     ],
+     [
+      0.35,
+      0.62
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "g": [
+     [
+      0,
+      0
+     ],
+     [
+      0.65,
+      0.1
+     ],
+     [
+      1,
+      0.88
+     ]
+    ],
+    "b": [
+     [
+      0,
+      0.02
+     ],
+     [
+      0.65,
+      0.13
+     ],
+     [
+      1,
+      0.86
+     ]
+    ]
+   }
+  },
+  "style": "noirblanc",
+  "force": 1.0
+ }
+]
