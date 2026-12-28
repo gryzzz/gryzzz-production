@@ -10,7 +10,7 @@ export PYTHONUTF8=1 PYTHONNOUSERSITE=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 NOM="Gryzzz Production"
 VIEUX="Impact Studio"          # ancien nom : son dossier garde les projets
 IDENT="local.impactstudio.app"
-VERSION="4.0.1"
+VERSION="4.1"
 SUPPORT="$HOME/Library/Application Support/$VIEUX"
 APPS="$HOME/Applications"
 APP="$APPS/$NOM.app"

@@ -167,8 +167,8 @@ class Studio(Suite, Atelier):
         s["cadre"] = dict(s["cadre"], visage=p["cadre"]["z"] > 1.01)
         if s["style"] == "naturel": s["force"] = 0.
         if s["force"] <= .01: s["noir"], s["blanc"] = 60., 200.        # sans etalonnage, la fin de l'analyse ne change pas l'image
-        if p["pulses"] and self.p["musique"]:
-            m = self.p["musique"]; T = m["temps"] * FPS; d = m["debut"] * FPS
+        if p["pulses"] and self.tempo():
+            m = self.tempo(); T = m["temps"] * FPS; d = m["debut"] * FPS
             L = [int(round(d + k * T)) for k in range(int((p["a"] - d) / T), int((p["b"] - d) / T) + 1)]
             L = [x for i, x in enumerate(L) if p["a"] + 8 < x < p["b"] - 8]
             while len(L) > 4: L = L[1::2]
@@ -193,12 +193,13 @@ class Studio(Suite, Atelier):
         with self.v:
             p, m, D = self.p, self.p["musique"], self.duree()
             bat, phr = [], []
-            if m:
-                T = m["temps"] * FPS; d = m["debut"] * FPS
+            z = self.tempo()
+            if z:
+                T = z["temps"] * FPS; d = z["debut"] * FPS
                 bat = [round(d + k * T, 2) for k in range(int(D / T) + 2) if 0 <= d + k * T < D]
                 phr = [round(d + k * 8 * T, 2) for k in range(int(D / T / 8) + 2) if 0 <= d + k * 8 * T < D]
             return dict(acceleration=bool(getattr(self, "_puce", False)), id=self.id, mode="musique" if m else "video", nom=p["nom"], format=p["format"], fps=FPS, duree=D, musique=m and dict({k: m[k] for k in ("nom", "bpm", "temps", "debut")}, volume=m.get("volume", 1.), fondu_e=m.get("fondu_e", 0.), fondu_s=m.get("fondu_s", 0.), baisser=m.get("baisser", 0.)), reperes=p.get("reperes") or [], battements=bat, phrases=phr,
-                        onde=p["onde"] if m else self.onde_plans(), rushs=[dict({k: r[k] for k in ("id", "nom", "duree", "w", "h", "type", "analyse")}, **(dict(onde=r["onde"], ecoute="/api/son_rush?rush=" + r["id"]) if r["type"] == "son" else {}), audio=r["audio"], playback=r["calage"] is not None, vignette="/api/vignette?rush=" + r["id"]) for r in p["rushs"]],
+                        onde=p["onde"] if m else self.onde_plans(), rushs=[dict({k: r[k] for k in ("id", "nom", "duree", "w", "h", "type", "analyse")}, **(dict(onde=r["onde"], ecoute="/api/son_rush?rush=" + r["id"]) if r["type"] == "son" else dict(onde=self.onde_rush(r)) if r.get("env") else {}), audio=r["audio"], playback=r["calage"] is not None, vignette="/api/vignette?rush=" + r["id"]) for r in p["rushs"]],
                         plans=[dict(q, cle=self.cle(q), fin_rush=(self.rush(q["rush"]) or {}).get("duree")) for q in p["plans"]], calques=[dict(c, boite=self.boite(c)) for c in p["calques"]], sons=p["sons"], cle_son=self.cle_son(), reglages=p["reglages"])
 
     def pistes_son(self):
@@ -236,6 +237,9 @@ class Studio(Suite, Atelier):
             if not r or not r.get("env") or q.get("fige"): continue
             a, b = int(q["a"] * n / D), max(int(q["a"] * n / D) + 1, int(q["b"] * n / D)); T = studio.temps_source(q["t"], max(1, q["b"] - q["a"]), q.get("vitesse", 1.), q.get("rampe"))[::-1 if q.get("inverse") else 1]
             E = np.asarray(r["env"]); i = np.interp(np.linspace(0, len(T) - 1, b - a), np.arange(len(T)), T) * 100; o[a:b] = E[np.clip(i.astype(int), 0, len(E) - 1)] * q.get("volume", 1)
+        for s in self.sons_video():                       # les sons separes de leur video
+            E = np.asarray(self.rush(s["rush"]).get("env") or [0.]); a, b = int(s["a"] * n / D), max(int(s["a"] * n / D) + 1, int(min(D, s["a"] + s["duree"]) * n / D)); i = (s["t"] + np.linspace(0, s["duree"] * s["vitesse"] / FPS, b - a, endpoint=False)) * 100
+            z = E[np.clip(i.astype(int), 0, len(E) - 1)] * s["volume"]; o[a:b] = np.maximum(o[a:b], z[:len(o[a:b])])
         return [round(float(v), 3) for v in np.clip(o, 0, 1)]
 
     def pcm(self, r, propre=False, voix=None):
@@ -252,6 +256,7 @@ class Studio(Suite, Atelier):
         if r and r["audio"]:
             v = borne(s.get("vitesse"), .1, 4, 1.); t = borne(s.get("t"), 0, max(0, r["duree"] - .08), 0.); m = max(1, int((r["duree"] - t) * FPS / v + .5))
             o["voix"] = s.get("voix") if s.get("voix") in VOIX else None
+            if s.get("court"): o["court"] = True
             if s.get("groupe"): o["groupe"] = str(s["groupe"])[:12]
             return dict(o, nom=r["nom"], titre=r["nom"], rush=r["id"], t=round(t, 4), vitesse=v, duree=int(borne(s.get("duree"), 1, m, m)))
         if s.get("nom") not in K: return None
@@ -308,8 +313,8 @@ class Studio(Suite, Atelier):
 
     def sons_auto(self):
         """un son par grand effet, cale sur son point fort, jamais plus d'un toutes les 0,6 s"""
-        K = sons_kit(); r = []; der = -99; T = dict(glisse="souffle_court", flash="impact_grave", double="flash")
-        m = self.p["musique"] or dict(debut=0., temps=.5); ph = [m["debut"] * FPS + k * 8 * m["temps"] * FPS for k in range(999)]
+        K = sons_kit(); r = [s for s in self.p["sons"] if s.get("rush")]; der = -99; T = dict(glisse="souffle_court", flash="impact_grave", double="flash")
+        m = self.tempo() or dict(debut=0., temps=.5); ph = [m["debut"] * FPS + k * 8 * m["temps"] * FPS for k in range(999)]
         for q in self.p["plans"]:
             n = T.get(q["entree"]) if q["genre"] == "plan" else "glitch" if q["genre"] == "rx" else None
             if n == "impact_grave" and min(abs(q["a"] - x) for x in ph) > 2: n = "souffle_court"
@@ -364,8 +369,10 @@ class Studio(Suite, Atelier):
             if not self.p["musique"]:
                 for x in self.p["calques"]:
                     if x["a"] >= a: x["a"] += 25; x["b"] += 25
-                for x in self.p["sons"]:
+                for x in list(self.p["sons"]):
                     if x["a"] >= a: x["a"] += 25
+                    elif x.get("rush") and x["a"] + x["duree"] > a + 1 and x["rush"] == q["rush"] and not q.get("volume"):   # le son s'arrete pendant l'image figee, il reste cale
+                        n0 = a - x["a"]; self.p["sons"].append(dict(x, id=uuid.uuid4().hex[:8], a=a + 25, t=x["t"] + n0 / FPS * x.get("vitesse", 1.), duree=x["duree"] - n0, fondu_e=0.)); x.update(duree=n0, fondu_s=0.)
             self.p["plans"] = self.valider_plans(L[:i] + ([g] if k else []) + [f, s] + L[i + 1:]); self.garder(); return self.etat()
 
     def extraire_son(self, d):
@@ -462,8 +469,9 @@ class Studio(Suite, Atelier):
         if not o["playback"]: o["t"] = round(min(max(0, o["t"]), max(0, r["duree"] - .12)), 4)
         return o
 
-    def valider_plans(self, L):
-        if not self.p["musique"]: return self.valider_libre(L)
+    def valider_plans(self, L, queue=True):
+        if not self.p["musique"]: return self.valider_libre(L, queue)
+        L = [q for q in L if not q.get("queue")]
         D = self.duree(); r = []
         L = sorted((self.un_plan(q) for q in L), key=lambda q: q["a"])
         for q in L:
@@ -477,10 +485,10 @@ class Studio(Suite, Atelier):
             vus.add(q["id"]); self.regler_temps(q)
         return r
 
-    def valider_libre(self, L):
+    def valider_libre(self, L, queue=True):
         """mode video : les plans gardent leur duree et se collent les uns aux autres"""
         r, vus = [], set()
-        for q in sorted((dict(self.un_plan(q), playback=False) for q in L), key=lambda q: q["a"]):
+        for q in sorted((dict(self.un_plan(q), playback=False) for q in L if not q.get("queue")), key=lambda q: q["a"]):
             n = q["b"] - q["a"]; u = self.rush(q["rush"])
             if u:
                 q["t"] = round(min(max(0, q["t"]), max(0, u["duree"] - .08)), 4); n = min(n, max(2, int((u["duree"] - q["t"]) * FPS / q["vitesse"] + .5))) if not q["fige"] else n
@@ -488,10 +496,12 @@ class Studio(Suite, Atelier):
             q["a"] = r[-1]["b"] if r else 0; q["b"] = q["a"] + n
             if q["id"] in vus: q["id"] = uuid.uuid4().hex[:8]
             vus.add(q["id"]); r.append(q)
+        S = max((s["a"] + s["duree"] for s in self.sons_video()), default=0) if queue and r else 0
+        if S - (r[-1]["b"] if r else 0) >= 3: r.append(dict(self.un_plan(dict(id="queue", genre="fin", volume=0., a=r[-1]["b"], b=S)), queue=True))     # le son dure plus longtemps que l'image : du noir, jamais de son coupe
         return r
 
     def plan_brut(self, r, a, n=None):
-        return dict(id=uuid.uuid4().hex[:8], a=a, b=a + (n or max(2, int(r["duree"] * FPS))), genre="plan", rush=r["id"], t=0., entree="sec", style="naturel", force=0., pousse=0, pulses=False, cadre=dict(cx=r.get("cx", .5), cy=r.get("cy", .5), z=1.))
+        return dict(volume=0. if r["audio"] or self.p["musique"] else 1., id=uuid.uuid4().hex[:8], a=a, b=a + (n or max(2, int(r["duree"] * FPS))), genre="plan", rush=r["id"], t=0., entree="sec", style="naturel", force=0., pousse=0, pulses=False, cadre=dict(cx=r.get("cx", .5), cy=r.get("cy", .5), z=1.))
 
     def remplir(self):
         """musique plus longue que les plans : on continue avec les videos, a la suite"""
@@ -516,10 +526,15 @@ class Studio(Suite, Atelier):
                     if q["b"] > n["b"]: R.append(dict(q, id=uuid.uuid4().hex[:8], a=n["b"], t=q["t"] + (n["b"] - q["a"]) / FPS * q.get("vitesse", 1.)))
                 L = R + [n]
             else:
-                q = next((q for q in L if q["a"] <= a < q["b"]), None); a = q["a"] if q and a - q["a"] < q["b"] - a else q["b"] if q else self.duree(); k = n["b"] - n["a"]
+                L = [q for q in L if not q.get("queue")]; q = next((q for q in L if q["a"] <= a < q["b"]), None); a = q["a"] if q and a - q["a"] < q["b"] - a else q["b"] if q else L[-1]["b"] if L else 0; k = n["b"] - n["a"]
+                if q is None or a >= (L[-1]["b"] if L else 0): self.p["plans"] = L; self.poser_fin(r); self.p["plans"] = self.valider_plans(self.p["plans"]); self.garder(); return self.etat()
                 for q in L:
                     if q["a"] >= a: q["a"] += k; q["b"] += k
-                L.append(dict(n, a=a, b=a + k))
+                L.append(dict(n, a=a, b=a + k)); S = self.sons_video()
+                if r["audio"] and not any(s["a"] < a < s["a"] + s["duree"] for s in S):      # entre deux sons : le nouveau vient avec le sien ; au milieu d'un son, l'image seule
+                    for s in self.p["sons"]:
+                        if s["a"] >= a: s["a"] += k
+                    self.p["plans"] = self.valider_plans(L); self.p["sons"].append(self.un_son(dict(rush=r["id"], t=0., a=a, duree=k, volume=1.)))
             self.p["plans"] = self.valider_plans(L); self.garder(); return self.etat()
 
     def nettoyer(self, quoi):
@@ -541,8 +556,12 @@ class Studio(Suite, Atelier):
         with self.v:
             self.p["musique"] = None; self.p["onde"] = []; self.bandes = None
             for r in self.p["rushs"]: r["calage"] = None
-            for q in self.p["plans"]: q["volume"] = 1.; q["playback"] = False
-            self.p["plans"] = self.valider_plans([q for q in self.p["plans"] if q["rush"]]); self.garder(); return self.etat()
+            S = self.sons_video()
+            for q in self.p["plans"]: q["volume"] = 0. if S else 1.; q["playback"] = False
+            for s in S: s["volume"] = s["volume"] or 1.
+            self.p["plans"] = self.valider_plans([q for q in self.p["plans"] if q["rush"]])
+            if not S: self.separer()
+            self.garder(); return self.etat()
 
     def un_calque(self, c):
         g = c.get("genre")
@@ -601,6 +620,7 @@ class Studio(Suite, Atelier):
             if isinstance(d.get("calques"), list): self.p["calques"] = [c for c in map(self.un_calque, d["calques"]) if c]
             if isinstance(d.get("reperes"), list): self.p["reperes"] = sorted({int(borne(x, 0, 1e7, 0)) for x in d["reperes"][:500]})
             if isinstance(d.get("sons"), list): self.p["sons"] = [s for s in map(self.un_son, d["sons"]) if s]
+            if "sons" in d and not self.p["musique"]: self.p["plans"] = self.valider_plans(self.p["plans"])
             self.garder(); return self.etat()
 
     def _reglages(self, r):
@@ -664,14 +684,14 @@ class Studio(Suite, Atelier):
             self.p["rushs"] += N; V = [r for r in N if r["type"] == "video"]
             if premier and V: self.p["format"] = "16:9" if V[0]["w"] > V[0]["h"] else "9:16"
             if not self.p["musique"] and not son and role != "seul":
-                for r in V: self.p["plans"].append(self.plan_brut(r, self.duree()))
+                for r in V: self.poser_fin(r)
                 self.p["plans"] = self.valider_plans(self.p["plans"])
             self.garder()
         if son:
             self.dire(.4, "J'écoute %s" % son[0].name); vide = not self.p["musique"]; self._musique(son[0])
             with self.v:
                 if vide:
-                    for q in self.p["plans"]: q["volume"] = 0.
+                    for q in self.p["plans"] + self.sons_video(): q["volume"] = 0.
                 self.remplir(); self.garder()
         for x in [x for x in N if x["type"] == "video"][:6]: self._lire_bloc(x, 0, 4, 360)          # les premieres secondes tout de suite
         self.dire(1., "Import terminé")
@@ -736,25 +756,18 @@ class Studio(Suite, Atelier):
         if not V: raise Erreur("Ajoute d'abord une vidéo.")
         threading.Thread(target=self._analyser, daemon=True).start()
         while any(r["analyse"] < 1 for r in V): self.dire(.05 + .5 * sum(r["analyse"] for r in V) / len(V), "Je finis de regarder tes vidéos"); time.sleep(.3)
-        self.dire(.6, "J'écoute le rythme"); m = self.p["musique"]
+        self.dire(.6, "J'écoute le rythme"); m = self.p["musique"]; guide = None
         if not m:
-            r = max((r for r in V if r["audio"]), key=lambda r: r["duree"], default=None)
-            if r:
-                self.dossier.mkdir(parents=True, exist_ok=True); s = self.dossier / ("Son de %s.wav" % Path(r["nom"]).stem)
-                subprocess.run([rythme.FF, "-v", "error", "-y", "-i", r["chemin"], "-map", "0:a:0", "-ar", "44100", str(s)], check=True)
-                try: self._musique(s); m = self.p["musique"]
-                except SystemExit: m = None
-            if not m:                                      # videos muettes ou tres courtes : un rythme regulier
-                D = max(2., sum(r["duree"] for r in V)); m = dict(bpm=120., temps=.5, debut=0., duree=D, energie=[.5] * max(1, int(np.ceil(D / 4))))
+            guide = self.guide(V); m = self.rythme_de(guide)
         elif self.bandes is None or any(r["calage"] is None and r["audio"] for r in V): self._caler(V)
         if self.p["musique"] and any(r["calage"] is None and r["audio"] for r in V): self._caler(V)
         self.dire(.85, "Je monte sur le rythme"); g = self.p["reglages"]; c = {k: g[k] / 100. for k in CURS}
         reg = dict(titre="", artiste="", signature="", mots=[], graine=g["variante"], intensite=.5, fumigene=g["fumigene"], inc=[], rap=[], **c)
-        if all(r["calage"] is not None for r in V):         # une seule prise calee : on pioche aussi dans ses autres moments, sinon aucune coupe ne se voit
-            V = V + [dict(r, calage=None) for r in V if r["duree"] >= 6]
-        S, _ = plan_auto.construire(m, V, reg); ident = {r["chemin"]: r["id"] for r in V}; vol = 0. if self.p["musique"] else 1.
+        if guide: V = [dict(r, calage=0. if r["id"] == guide["rush"] else None, suit=(lambda t, d: guide["suit"](t * FPS)) if r["id"] == guide["rush"] else None) for r in V]; reg["plein"] = True
+        S, _ = plan_auto.construire(m, V, reg); ident = {r["chemin"]: r["id"] for r in V}; vol = 0.
         L = [dict(id=uuid.uuid4().hex[:8], a=s["a"], b=s["b"], genre=s["genre"], rush=ident.get(s["chemin"]), t=s.get("t", 0), playback=s.get("playback", False), entree=s.get("entree"), sortie=s.get("sortie"), dedans=s.get("dedans"),
                   style=s.get("style", "nuit") if s.get("force", 0) > .02 else "naturel", force=s.get("force", 0.), lumieres=["bleue"] if s.get("fuite") else [], pulses=bool(s.get("pulses")), pousse=s.get("pousse", 0), cadre=s.get("cadre"), volume=vol) for s in S if s["chemin"] or self.p["musique"]]
+        if guide: L = self.recaler(L, guide); self.varier(L)
         with self.v:
             if d.get("garder") == "habillage" and self.p["plans"]:
                 H = [q for q in L if q["genre"] != "fin"]
@@ -762,7 +775,9 @@ class Studio(Suite, Atelier):
                     if q["genre"] == "fin" or not H: continue
                     h = min(H, key=lambda h: abs(h["a"] - q["a"])); q.update({k: h[k] for k in ("entree", "sortie", "dedans", "style", "force", "lumieres", "pulses", "pousse")}); q["genre"] = "plan"; q["cadre"]["z"] = h["cadre"]["z"]
                 self.p["plans"] = self.valider_plans(self.p["plans"])
-            else: self.p["plans"] = self.valider_plans(L)
+            else:
+                if guide: self.poser_guide(guide, m)
+                self.p["plans"] = self.valider_plans(L)
             if g["sons_auto"]: self.p["sons"] = self.sons_auto()
             self.garder()
         self.dire(1., "%d plans montés" % len(self.p["plans"]))
@@ -1134,6 +1149,7 @@ class Requete(BaseHTTPRequestHandler):
             if d.get("fin"): s.lancer("voix", lambda: s.micro_fin(int(borne(d.get("a"), 0, 1e7, 0)))); return self.corps({}, code=202)
             return self.corps(s.micro_annuler())
         if c == "/api/figer": return self.corps(s.figer(d))
+        if c == "/api/separer_sons": return self.corps(s.separer_tout())
         if c == "/api/extraire_son": return self.corps(s.extraire_son(d))
         if c == "/api/auto": s.lancer("montage", lambda: s.auto(d)); return self.corps({}, code=202)
         if c == "/api/exporter": s.lancer("export", lambda: s.exporter(d)); return self.corps({}, code=202)
@@ -1148,7 +1164,7 @@ class Requete(BaseHTTPRequestHandler):
         if c == "/api/calque": return self.corps(s.nouveau_calque(d))
         if c == "/api/retirer":
             with s.v:
-                s.p["rushs"] = [r for r in s.p["rushs"] if r["id"] != d.get("rush")]; s.p["plans"] = s.valider_plans([q for q in s.p["plans"] if s.p["musique"] or q["rush"] != d.get("rush")]); s.p["calques"] = [c for c in map(s.un_calque, s.p["calques"]) if c]; s.p["sons"] = [x for x in map(s.un_son, s.p["sons"]) if x]; s.garder()
+                s.p["rushs"] = [r for r in s.p["rushs"] if r["id"] != d.get("rush")]; s.p["plans"] = s.valider_plans([q for q in s.p["plans"] if s.p["musique"] or q["rush"] != d.get("rush")]); s.p["calques"] = [c for c in map(s.un_calque, s.p["calques"]) if c]; s.p["sons"] = [x for x in map(s.un_son, s.p["sons"]) if x]; s.p["plans"] = s.valider_plans(s.p["plans"]); s.garder()
             return self.corps(s.etat())
         if c in ("/api/nouveau", "/api/ouvrir"):
             if s.tache["genre"]: raise Erreur("Attends la fin de la tâche en cours.")

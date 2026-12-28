@@ -1,5 +1,5 @@
 // Timeline : règle, forme d'onde, plans, sons, calques, images clés
-import {E,FPS,$,quand,dit,borne,h,planA,plan,calque,son,rush,choisir,allerA,debut,vif,fin,abandon,clone,change,decalerCles,ordre,enVideo,deplacerPlan,fait,tempsDans,dansSel,plusSel,choisirTous,choisis,duGroupe} from './etat.js';
+import {sonVideo,E,FPS,$,quand,dit,borne,h,planA,plan,calque,son,rush,choisir,allerA,debut,vif,fin,abandon,clone,change,decalerCles,ordre,enVideo,deplacerPlan,fait,tempsDans,dansSel,plusSel,choisirTous,choisis,duGroupe} from './etat.js';
 import {ico} from './icones.js';import {pret,auRepos,etatTr,nbTr,TRANCHE,suivreGeste,stop} from './apercu.js';import {crete} from './sons.js';
 const corps=$('#tl-corps'),dedans=$('#tl-dedans'),haut=$('#tl-plans'),zone=$('#tl-calques'),noms=$('#tl-noms-calques'),regle=$('#tl-regle'),g=regle.getContext('2d'),tete=$('#tete'),zoom=$('#zoom'),aimantee=$('#aimantee');
 export const T={z:2,aimant:true,amp:1};let ajuste=true,sale=true,vw=100,drag=null;const ZM=24;
@@ -52,7 +52,7 @@ export function lignes(){const V=[];for(const c of E.p.calques){const v=V.at(-1)
 // Pendant un geste : le plan porté suit la main ; en rognant un début, la suite reste en place jusqu'au lâcher
 const ecart=q=>T.porte?.id===q.id?T.porte.dx:T.trou&&q.a>=T.trou.a?T.trou.d*T.z:0;
 function rangSons(){const fins=[],r=new Map();for(const s of [...E.p.sons].sort((a,b)=>a.a-b.a)){let i=fins.findIndex(x=>x<=s.a);if(i<0)i=fins.length<3?fins.length:fins.indexOf(Math.min(...fins));fins[i]=s.a+s.duree;r.set(s.id,i)}voies=Math.max(1,fins.length);return r}
-const decoupe=(ru,q)=>{const O=ru.onde;if(!O||!O.length||!ru.duree)return null;const a=q.t/ru.duree*O.length,b=(q.t+q.duree/FPS)/ru.duree*O.length;return O.slice(Math.floor(a),Math.max(Math.floor(a)+1,Math.ceil(b)))};
+const decoupe=(ru,q)=>{const O=ru.onde;if(!O||!O.length||!ru.duree)return null;const a=q.t/ru.duree*O.length,b=(q.t+q.duree/FPS*(q.vitesse||1))/ru.duree*O.length;return O.slice(Math.floor(a),Math.max(Math.floor(a)+1,Math.ceil(b)))};
 export function rendre(){
   sale=false;const p=E.p;if(!p)return;const x0=corps.scrollLeft,z=T.z,a=x0/z-2,b=(x0+vw)/z+2;dessineRegle(x0);
   tenir(blocs.plan,p.plans.filter(q=>q.b>a&&q.a<b),haut,()=>div('plan','<div class="vues"></div><div class="bande"></div><div class="marques"></div><span class="bord g"></span><span class="bord d"></span>'),(bl,q)=>{
@@ -65,7 +65,7 @@ export function rendre(){
   // sons
   const rg=rangSons(),hs=voies*27+3;
   tenir(blocs.son,p.sons.filter(q=>q.a+q.duree>a&&q.a<b),zone,o=>div('sonb'+(o.rush?' mien':''),'<canvas></canvas>'+(o.rush?'<b class="bord g"></b><b class="bord d"></b>':'')+'<span></span>'),(bl,q)=>{
-    const s=bl.el.style,w=Math.max(8,q.duree*z-1);s.transform=`translate(${q.a*z+(T.trou?ecart(q):0)}px,${rg.get(q.id)*27+3}px)`;s.width=w+'px';bl.el.classList.toggle('sel',dansSel(q.id));
+    const s=bl.el.style,w=Math.max(8,q.duree*z-1);s.transform=`translate(${q.a*z+(T.trou&&!q.rush?ecart(q):0)}px,${rg.get(q.id)*27+3}px)`;s.width=w+'px';bl.el.classList.toggle('sel',dansSel(q.id));
     const ru=q.rush&&rush(q.rush),pk=ru?decoupe(ru,q):crete(q.nom),sig=[q.t,q.duree,q.fondu_e,q.fondu_s,Math.round(w),!!pk,q.titre,q.volume,teinte('onde-son')].join();if(sig===bl.sig)return;bl.sig=sig;bl.el.lastChild.textContent=q.titre||q.nom;bl.el.title=q.titre||q.nom;
     const cv=bl.el.firstChild,W=Math.min(1200,Math.round(w));cv.width=W;cv.height=24;const k=cv.getContext('2d');k.fillStyle=teinte('onde-son');if(pk)for(let i=0;i<W;i+=2){const v=pk[Math.floor(i/W*pk.length)]*Math.min(1,q.volume)*22*Math.min(1,q.fondu_e?i/W*q.duree/FPS/q.fondu_e:1,q.fondu_s?(1-i/W)*q.duree/FPS/q.fondu_s:1);k.fillRect(i,12-v/2,1.4,Math.max(1,v))}});
   // calques : le premier rang est devant ; les textes qui se suivent partagent une ligne
@@ -110,6 +110,7 @@ corps.addEventListener('pointerdown',e=>{
   if(!bord&&ty==='calque'&&e.detail===2&&calque(id)?.groupe){choisirTous(duGroupe(calque(id)));return}
   if(b.classList.contains('plan')){
     const p=plan(id),P=E.p.plans,i=P.indexOf(p);choisir('plan',id);
+    if(p.queue){allerA(borne(Math.floor(f0),p.a,p.b-1));return}
     if(!bord)return porterPlan(e,p,f0);
     if(enVideo())return rogner(e,p,bord,f0);
     if(bord==='g'&&!i||bord==='d'&&i===P.length-1){allerA(borne(Math.floor(f0),p.a,p.b-1));return}
@@ -121,7 +122,7 @@ corps.addEventListener('pointerdown',e=>{
   suivreGeste(e,ev=>{
     if(!c){if(Math.abs(ev.clientX-e.clientX)<3)return;c=estSon?son(id):calque(id);if(!c)return;debut();ref=clone(c);if(tous){const M=choisis();autres=[...M.calques,...M.sons].filter(x=>x!==c&&!x.verrou).map(x=>({x,a:x.a,l:'b' in x?x.b-x.a:null}))}}
     const d=image(ev.clientX)-f0,D=E.p.duree;
-    if(estSon&&bord){const mx=Math.floor(((rush(ref.rush)?.duree||1e6)-ref.t)*FPS);if(bord==='g'){c.a=borne(aimante(ref.a+d,{plans:1}),Math.max(0,Math.ceil(ref.a-ref.t*FPS)),ref.a+ref.duree-3);c.t=Math.max(0,ref.t+(c.a-ref.a)/FPS);c.duree=ref.a+ref.duree-c.a}else c.duree=borne(aimante(ref.a+ref.duree+d,{plans:1}),ref.a+3,Math.min(D,ref.a+mx))-ref.a}
+    if(estSon&&bord){const mx=Math.floor(((rush(ref.rush)?.duree||1e6)-ref.t)*FPS/(ref.vitesse||1));if(bord==='g'){c.a=borne(aimante(ref.a+d,{plans:1}),Math.max(0,Math.ceil(ref.a-ref.t*FPS)),ref.a+ref.duree-3);c.t=Math.max(0,ref.t+(c.a-ref.a)/FPS);c.duree=ref.a+ref.duree-c.a}else c.duree=borne(aimante(ref.a+ref.duree+d,{plans:1}),ref.a+3,Math.min(sonVideo(ref)?1e9:D,ref.a+mx))-ref.a}
     else if(estSon){c.a=borne(aimante(ref.a+d,{plans:1}),0,Math.max(0,D-2))}
     else if(k!==null){const n=borne(aimante(ref.a+k+d)-ref.a,0,ref.b-ref.a-1);for(const p in ref.cles){const L=ref.cles[p];if(!L.some(x=>x[0]===k))continue;const o=L.filter(x=>x[0]!==k&&x[0]!==n);o.push([n,...L.find(x=>x[0]===k).slice(1)]);c.cles[p]=o.sort((a,b)=>a[0]-b[0])}}
     else if(bord==='g'){const V=ref.genre==='video';c.a=borne(aimante(ref.a+d,{plans:1,sauf:id}),V?Math.max(0,Math.ceil(ref.a-ref.t*FPS/ref.vitesse)):0,ref.b-4);if(V)c.t=Math.max(0,ref.t+(c.a-ref.a)/FPS*ref.vitesse);decalerCles(c,ref,c.a-ref.a)}
@@ -139,7 +140,7 @@ function rogner(e,p,bord,f0){
     if(!va){if(Math.abs(ev.clientX-e.clientX)<3)return;va=true;stop();debut()}
     const d=image(ev.clientX)-f0,P=E.p,s=bord==='d'?borne(aimante(o.b+d)-o.b,3-n,max-n):-borne(aimante(o.a+d)-o.a,n-max,n-3);
     P.plans.forEach((q,k)=>{const r=R.plans[k];if(k<i)return;if(k===i){q.b=r.b+s;if(!queue&&!libre)q.t=Math.max(0,r.t-s*v/FPS);q.cles=clone(r.cles||{});decalerCles(q,r,bord==='g'?-s:0)}else{q.a=r.a+s;q.b=r.b+s}});P.duree=P.plans.at(-1).b;
-    for(const L of ['calques','sons'])P[L].forEach((c,k)=>{const r=R[L][k],suit=bord==='d'?r.a>=o.b:r.a>o.a||r.a===o.a&&s>0,m=suit?Math.max(bord==='d'?0:o.a,r.a+s)-r.a:0;c.a=r.a+m;if('b' in c)c.b=Math.max(c.a+3,Math.min(r.b+m,P.duree))});
+    for(const L of ['calques','sons'])P[L].forEach((c,k)=>{if(L==='sons'&&c.rush)return;const r=R[L][k],suit=bord==='d'?r.a>=o.b:r.a>o.a||r.a===o.a&&s>0,m=suit?Math.max(bord==='d'?0:o.a,r.a+s)-r.a:0;c.a=r.a+m;if('b' in c)c.b=Math.max(c.a+3,Math.min(r.b+m,P.duree))});
     T.trou=bord==='g'?{a:o.a,d:-s}:null;
     bulle.textContent=((n+s)/FPS).toFixed(n+s<FPS?2:1).replace('.',',')+' s';bulle.style.opacity=1;bulle.style.transform=`translateX(${borne(ev.clientX-corps.getBoundingClientRect().left,30,vw-30)}px)`;
     vif()},ok=>{T.trou=null;bulle.style.opacity=0;lache();if(!va)return;if(!ok){abandon();return}fin();const q=plan(p.id);allerA(bord==='g'?q.a:q.b-1);fait('rogner')});

@@ -121,7 +121,7 @@ class Suite:
         P = [p for c in C for p in c["plans"]]; cible = np.median([p["couleur"] for p in P if not p["nb"]] or [p["couleur"] for p in P], axis=0).tolist(); reglages = {}
         for k, r in enumerate(W):                         # une fois par video : les couleurs qui la rapprochent du style
             self.dire(.35 + .3 * k / len(W), "Je cherche les couleurs"); reglages[r["id"]] = self.pool.submit(studio.tache_regler, [(r["chemin"], r["duree"] * t, r["hdr"]) for t in (.1, .3, .5, .7, .9)], cible, F).result()
-        T = m["temps"] if m else 60 / (S["bpm_moyen"] or 120); demi = T * FPS / 2; o = m["debut"] * FPS if m else 0; total = self.duree() if m else int(min(max(8, np.median([c["duree"] for c in C])), 60, max(8, sum(r["duree"] for r in W) * 1.6)) * FPS); L = []
+        G = None if m else self.guide(W); b_ = m or self.rythme_de(G); T = b_["temps"]; demi = T * FPS / 2; o = b_["debut"] * FPS; total = self.duree() if m else G["duree"]; L = []
         for k, (nom, v) in enumerate([("La plus proche", 1.), ("Plus nerveuse", 1.35), ("Plus posée", .72), ("Surprise", 1.)][:N]):
             self.dire(.68 + .3 * k / N, "Je prépare « %s »" % nom); graine = int(np.random.default_rng().integers(1, 1e6)); X = style.suite(C, total, demi, graine, v); f = o if o > 4 else 0.; B = [0]; M = []
             if f: B.append(int(round(f))); M.append(X[0][1])
@@ -129,9 +129,10 @@ class Suite:
                 f += n * demi; b = int(round(f))
                 if b >= total - 6: break
                 if b - B[-1] >= 4: B.append(b); M.append(q)
-            B.append(total); M.append(X[min(len(M), len(X) - 1)][1]); Q = self._choisir(W, [(B[i], B[i + 1], 1.) for i in range(len(M))], bool(m)); r = np.random.default_rng(graine); der = -99
+            B.append(total); M.append(X[min(len(M), len(X) - 1)][1]); Q = self._choisir(W, [(B[i], B[i + 1], 1.) for i in range(len(M))], bool(m), G); r = np.random.default_rng(graine); der = -99
+            M = [M[max(0, sum(b <= q["a"] for b in B) - 1)] for q in Q]
             for q, x in zip(Q, M):
-                n = q["b"] - q["a"]; e = x["entree"] if r.random() < .35 + .65 * F else "sec"; q["volume"] = 0. if m else 1.
+                n = q["b"] - q["a"]; e = x["entree"] if r.random() < .35 + .65 * F else "sec"; q["volume"] = 0.
                 if e == "flash":
                     if q["a"] - der < 11: e = "sec"          # jamais plus de deux flashs par seconde
                     else: der = q["a"]
@@ -143,8 +144,9 @@ class Suite:
                 elif abs(p) > .012 and n > 10: a = min(.25, abs(p) * n / FPS + .02); z = [[0, 1. if p > 0 else 1 + a, "direct"], [n - 1, 1 + a if p > 0 else 1., "direct"]]
                 if z: q["cles"] = dict(z=z)
                 if q["playback"] and q["entree"] in ("glisse", "flou"): pass
-            with self.v: Q = self.valider_plans(Q)
-            D = Q[-1]["b"]; L.append(dict(id=neuf(), nom=nom, plans=Q, duree=round(D / FPS, 1), nb_plans=len(Q), coupes=[round(q["a"] / D, 4) for q in Q[1:]]))
+            self.varier(Q)
+            with self.v: Q = self.valider_plans(Q, False)
+            D = Q[-1]["b"]; L.append(dict(id=neuf(), nom=nom, guide=G, rythme=b_, plans=Q, duree=round(D / FPS, 1), nb_plans=len(Q), coupes=[round(q["a"] / D, 4) for q in Q[1:]]))
         self.propositions = {x["id"]: x for x in L}; self.tache["propositions"] = [dict({k: x[k] for k in ("id", "nom", "duree", "nb_plans", "coupes")}, vignettes=["/api/ia_vignette?id=%s&n=%d" % (x["id"], i) for i in range(3)]) for x in L]; self.dire(1., "%d propositions" % len(L))
 
     def ia_vignette(self, i, n):
@@ -158,7 +160,10 @@ class Suite:
     def ia_choisir(self, d):
         x = getattr(self, "propositions", {}).get(d.get("id"))
         if not x: raise Erreur("Cette proposition n'existe plus : relance l'IA.")
-        with self.v: self.p["plans"] = self.valider_plans(copy.deepcopy(x["plans"])); self.garder(); return self.etat()
+        with self.v:
+            if x["guide"] and not self.p["musique"]: self.poser_guide(x["guide"], x["rythme"])
+            self.p["sons"] = [s for s in self.p["sons"] if not s.get("modele")]       # les bruitages d'un ancien modele ne tombent plus sur les coupes
+            self.p["plans"] = self.valider_plans(copy.deepcopy(x["plans"])); self.garder(); return self.etat()
 
     # ------------------------------------------------------------ bibliotheque
     def _biblio(self): d = self.base / "Bibliotheque"; d.mkdir(exist_ok=True); return d

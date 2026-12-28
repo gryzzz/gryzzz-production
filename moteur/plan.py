@@ -21,6 +21,7 @@ def construire(m, R, reg, fps=25):
     p_titre = P[min(2, len(P) - 1)] if reg["titre"] and len(P) > 3 else None
     # noir final seulement si le morceau retombe ou si on veut signer
     p_fin = P[-1] if len(P) > 4 and (m["energie"][P[-1]] < .5 or reg.get("signature") or reg.get("artiste")) else None
+    if reg.get("plein"): p_fin = None           # le son mene : aucune seconde d'image en moins
     if p_fin is not None and fin - im(p_fin, 0) < 1.6 * fps and im(p_fin, 16) > fin: P.pop(); p_fin = None; coupe = im(P[-1], 8)
     else: coupe = None
     usage = {r["chemin"]: 0. for r in R}
@@ -46,6 +47,9 @@ def construire(m, R, reg, fps=25):
             return exact, note(exact)
         haut = max(0, r["duree"] - d - .12)
         c = [haut * k / 23 for k in range(24)] if haut > 0 else [0]
+        neufs = [t for t in c if all(min(t + d, y) - max(t, x) <= .02 for x, y in pris[r["chemin"]])]     # un passage deja montre ne revient pas
+        if neufs: c = neufs
+        elif reg.get("plein"): return 0, -99
         n, t = max((note(t) + rng.random() * .25, t) for t in c)
         return t, n
 
@@ -54,17 +58,22 @@ def construire(m, R, reg, fps=25):
         C = []
         for r in R:
             if r["calage"] is not None:
-                x = t0 - r["calage"]
-                if x < 0 or x + d > r["duree"] + .3: continue
-                t, n = fenetre(r, d, x)
-                n += .55 if not veut_libre else -.9
+                x = r["suit"](t0, d) if r.get("suit") else t0 - r["calage"]
+                if x < 0 or x + d > r["duree"] + .3:
+                    if r["duree"] < d * .8: continue
+                    t, n = fenetre(r, d); n -= .2         # hors de la prise calee : un moment pas encore montre
+                else:
+                    t, n = fenetre(r, d, x)
+                    n += .55 if not veut_libre else -.9
             else:
-                if r["duree"] < d * .8: continue
+                if r["duree"] < d * (1 if reg.get("plein") else .8) + .1: continue
                 t, n = fenetre(r, d)
+                if n < -50: continue
                 n += .7 if veut_libre else (0 if playback else .3)
-            n -= usage[r["chemin"]] / 2.2
-            if hist and hist[-1] == r["chemin"]: n -= 1.6
-            if len(hist) > 1 and hist[-2] == r["chemin"]: n -= .35
+            mene = bool(r.get("suit"))
+            if not mene: n -= usage[r["chemin"]] / max(2.2, r["duree"] * .8)
+            if hist and hist[-1] == r["chemin"]: n -= .3 if mene else 1.6
+            if len(hist) > 1 and hist[-2] == r["chemin"] and not mene: n -= .35
             if r["chemin"] in exclus: n -= 1.
             C.append((n + rng.random() * .2, r["chemin"], r, t))
         if not C:   # rien d'assez long : on prend le plus long, le rendu gelera la fin
@@ -92,7 +101,7 @@ def construire(m, R, reg, fps=25):
         if genre == "rx": serre = rng.choice([1.3, 1.7, 2.1])
         s = dict(a=a, b=b, chemin=r["chemin"], t=t, w=r["w"], h=r["h"], hdr=r["hdr"], noir=r["noir"], blanc=r["blanc"],
                  force=round((reg.get("etalonnage") or (.6 if r["noir"] < 72 and r["blanc"] > 165 else 1.)) * cou, 3),
-                 playback=r["calage"] is not None, cadre=cadrer(r, t, d, serre), genre=genre, entree="sec", sortie=None, dedans=None,
+                 playback=r["calage"] is not None and abs(t - (r["suit"](a / fps, d) if r.get("suit") else a / fps - r["calage"])) < .02, cadre=cadrer(r, t, d, serre), genre=genre, entree="sec", sortie=None, dedans=None,
                  style="nuit", fuite=False, pousse=rng.choice([1, 1, -1]) if rng.random() < zoo * 1.5 else 0, graine=rng.randrange(999), calques=[], pulses=[], inc=[])
         s.update(k)
         usage[r["chemin"]] += d; pris[r["chemin"]].append((t, t + d)); hist.append(r["chemin"]); segs.append(s)
@@ -165,7 +174,7 @@ def construire(m, R, reg, fps=25):
     q = []
     for s in segs:
         u = q[-1] if q else None
-        if u and u["genre"] == s["genre"] == "plan" and u["chemin"] == s["chemin"] and s["entree"] == "sec" and not u["sortie"] and u["cadre"]["z"] == s["cadre"]["z"] \
+        if not reg.get("plein") and u and u["genre"] == s["genre"] == "plan" and u["chemin"] == s["chemin"] and s["entree"] == "sec" and not u["sortie"] and u["cadre"]["z"] == s["cadre"]["z"] \
                 and u["style"] == s["style"] and abs(u["t"] + (s["a"] - u["a"]) / fps - s["t"]) < .03 and not s.get("titre") and not u.get("titre"): u["b"] = s["b"]; u["pulses"] += s["pulses"]
         else: q.append(s)
     segs = q

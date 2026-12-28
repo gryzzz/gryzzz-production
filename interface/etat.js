@@ -55,7 +55,7 @@ let avant=null;
 export function debut(){if(avant===null)avant=photo();E.geste=true}
 export const vif=()=>dit('vif');
 export function fin(){
-  E.geste=false;if(avant===null)return;const a=avant;avant=null;
+  E.geste=false;if(avant===null)return;const a=avant;avant=null;queue();
   if(sansCle(a)===sansCle(photo())){dit('projet');return}
   E.passe.push(a);if(E.passe.length>200)E.passe.shift();E.futur=[];envoyer();
 }
@@ -77,8 +77,12 @@ const norme=p=>{
   p.mode=p.mode||(p.musique?'musique':'video');p.reperes=p.reperes||[];for(const k of ['sons','calques','plans','rushs','onde','battements','phrases'])p[k]=p[k]||[];p.calques.forEach(c=>{c.cles=c.cles||{};if(c.genre==='reglage'){c.couleur=c.couleur||{};c.effets=c.effets||[]}});p.sons.forEach(x=>{if(x.rush)x.t=x.t||0});
   for(const q of p.plans){q.volume=q.volume??(p.mode==='video'?1:0);q.vitesse=q.vitesse||1;q.rampe=q.rampe??null;q.couleur=q.couleur||{};q.lumieres=q.lumieres||[];q.effets=q.effets||[];q.cles=q.cles||{};if(q.dedans){if(!q.effets.some(e=>e.nom===q.dedans))q.effets.push({nom:q.dedans,force:1});q.dedans=null}}
   return p};
+// Le son séparé d'une vidéo : il ne bouge pas quand on touche à l'image. S'il dure plus longtemps qu'elle, la fin reste noire
+export const sonVideo=x=>!!x?.rush&&rush(x.rush)?.type==='video';
+export function queue(P=E.p){if(!P||!enVideo())return;const L=P.plans.filter(p=>!p.queue),v=P.plans.find(p=>p.queue),a=L.at(-1)?.b||0,b=L.length?Math.max(0,...P.sons.filter(sonVideo).map(s=>s.a+s.duree)):0;
+  if(b-a>=3)L.push(v?Object.assign(v,{a,b}):{...clone(L.at(-1)),id:'queue',queue:true,genre:'fin',rush:null,t:0,volume:0,entree:'sec',sortie:null,effets:[],lumieres:[],cles:{},cle:'queue'+(b-a),a,b});P.plans=L;P.duree=L.at(-1)?.b||0}
 // La durée d'un montage sans morceau est la fin de son dernier plan
-function mesurer(){if(enVideo())E.p.duree=E.p.plans.at(-1)?.b||0;if(E.tete>=E.p.duree){E.tete=Math.max(0,E.p.duree-1);dit('tete')}}
+function mesurer(){queue();if(enVideo())E.p.duree=E.p.plans.at(-1)?.b||0;if(E.tete>=E.p.duree){E.tete=Math.max(0,E.p.duree-1);dit('tete')}}
 // Action du serveur qui renvoie le projet entier
 export async function action(chemin,corps,o={}){
   await attendreSauve();const a=photo(),p=E.p,r=norme(await api(chemin,corps));if(p.id!==r.id&&p!==E.p)return false;
@@ -139,8 +143,8 @@ export function decalerCles(c,ref,da){ // un bord a bougé : les images clés re
 export function couperA(f){
   f=Math.floor(f);const c=calqueSel();
   if(c&&f>c.a+1&&f<c.b-1){fait('couper');change(P=>{const n=clone(c),ref=clone(c);n.id=neuf('c');n.a=f;c.b=f;if(c.genre==='video')n.t=c.t+(f-c.a)/FPS*(c.vitesse||1);decalerCles(c,ref,0);decalerCles(n,ref,f-ref.a);P.calques.splice(P.calques.indexOf(c)+1,0,n)});return}
-  const so=sonSel();if(so&&so.rush&&f>so.a+1&&f<so.a+so.duree-1){fait('couper');change(P=>{const n=clone(so);n.id=neuf('s');n.a=f;n.t=so.t+(f-so.a)/FPS;n.duree=so.a+so.duree-f;n.fondu_e=0;so.duree=f-so.a;so.fondu_s=0;P.sons.push(n)});return}
-  const p=planA(f);if(!p)return;
+  const so=sonSel();if(so&&so.rush&&f>so.a+1&&f<so.a+so.duree-1){fait('couper');change(P=>{const n=clone(so);n.id=neuf('s');n.a=f;n.t=so.t+(f-so.a)/FPS*(so.vitesse||1);n.duree=so.a+so.duree-f;n.fondu_e=0;so.duree=f-so.a;so.fondu_s=0;P.sons.push(n)});return}
+  const p=planA(f);if(!p||p.queue)return;
   if(f-p.a<2||p.b-f<2){toast("Clique au milieu d'un plan dans la timeline, puis coupe.");return}
   fait('couper');
   change(P=>{const n=clone(p),m=tempsDans(p,f-p.a),z=tempsDans(p,p.b-p.a);n.id=neuf('p');n.a=f;if(p.inverse){n.t=p.t;p.t=m}else n.t=m;if(p.rampe&&!p.inverse){p.vitesse=borne((m-p.t)*FPS/(f-p.a),.1,4);n.vitesse=borne((z-m)*FPS/(p.b-f),.1,4);p.rampe=n.rampe=null}n.entree='sec';const rf=clone(p);p.b=f;p.sortie=null;decalerCles(p,rf,0);decalerCles(n,rf,f-p.a);P.plans.splice(P.plans.indexOf(p)+1,0,n);E.sel={type:'plan',id:n.id}});dit('sel');
@@ -165,17 +169,22 @@ export function avance(rampe,u){
   const x=borne(u,0,1)*100,i=Math.min(99,Math.floor(x));return c[i]+(c[i+1]-c[i])*(x-i)}
 // Recolle les plans dans cet ordre. Ce qui est posé dessus suit son plan ; retourne combien de choses sont parties avec un plan retiré
 export function recoller(ordre,anciens=E.p.plans.map(p=>({id:p.id,a:p.a,b:p.b}))){
-  const P=E.p;let a=0,perdus=0;for(const p of ordre){const n=p.b-p.a;p.a=a;p.b=a+=n}P.plans=ordre;P.duree=a;const N=new Map(ordre.map(p=>[p.id,p]));
+  const P=E.p;ordre=ordre.filter(p=>!p.queue);let a=0,perdus=0;for(const p of ordre){const n=p.b-p.a;p.a=a;p.b=a+=n}P.plans=ordre;P.duree=a;const N=new Map(ordre.map(p=>[p.id,p]));
   const suit=x=>{const o=anciens.find(p=>x.a>=p.a&&x.a<p.b)||anciens.at(-1),n=o&&N.get(o.id);if(n){const d=n.a+Math.min(x.a-o.a,n.b-n.a-1)-x.a;x.a+=d;if('b' in x)x.b=Math.max(x.a+3,Math.min(x.b+d,a));return true}
     if(!('b' in x)||x.b<=o.b){perdus++;return false} // posé seulement sur le plan retiré
     const s=anciens.slice(anciens.indexOf(o)+1).map(p=>N.get(p.id)).find(Boolean);if(!s){perdus++;return false}const l=x.b-o.b,na=s.a;decalerCles(x,clone(x),o.b-x.a);x.a=na;x.b=Math.min(a,na+Math.max(3,l));return true};
-  P.calques=P.calques.filter(suit);P.sons=P.sons.filter(suit);return perdus}
+  P.calques=P.calques.filter(suit);P.sons=P.sons.filter(x=>x.rush||suit(x));queue(P);return perdus}
+// Retire l'image et le son du même moment, la suite des deux se recolle
+export function retirerTout(p){const {a,b}=p,n=b-a;change(P=>{const S=[];for(const s of P.sons){if(!s.rush){S.push(s);continue}const f=s.a+s.duree,v=(s.vitesse||1)/FPS;if(f<=a){S.push(s);continue}if(s.a>=b){s.a-=n;S.push(s);continue}
+    if(s.a<a)S.push({...clone(s),duree:a-s.a,fondu_s:0});if(f>b)S.push({...clone(s),id:s.a<a?neuf('s'):s.id,a,t:s.t+(b-s.a)*v,duree:f-b,fondu_e:0})}
+  recoller(P.plans.filter(q=>q!==p));P.sons=[...S.filter(s=>s.rush),...P.sons.filter(s=>!s.rush)];queue(P);E.sel=null});dit('sel');allerA(Math.min(a,E.p.duree-1))}
 export function retirerPlan(p){
-  let n=0;const i=E.p.plans.indexOf(p),d=p.a;change(P=>{n=recoller(P.plans.filter(q=>q!==p));const s=P.plans[Math.min(i,P.plans.length-1)];E.sel=s?{type:'plan',id:s.id}:null});dit('sel');
-  allerA(Math.min(d,E.p.duree-1));fait('supprimer');if(n)toast(`Plan retiré, avec ${n>1?n+' éléments posés':"l'élément posé"} dessus. ⌘Z pour revenir.`)}
+  if(p.queue){toast('Ici, seul le son continue. Raccourcis-le sur la piste Sons, ou pose une vidéo à la suite.');return}
+  let n=0;const i=E.p.plans.indexOf(p),d=p.a,sonne=!(p.volume>0)&&E.p.sons.some(s=>sonVideo(s)&&s.a<p.b&&s.a+s.duree>p.a);change(P=>{n=recoller(P.plans.filter(q=>q!==p));const s=P.plans[Math.min(i,P.plans.length-1)];E.sel=s?{type:'plan',id:s.id}:null});dit('sel');
+  allerA(Math.min(d,E.p.duree-1));fait('supprimer');if(n)toast(`Plan retiré, avec ${n>1?n+' éléments posés':"l'élément posé"} dessus. ⌘Z pour revenir.`);else if(sonne)toast("Image retirée, le son n'a pas bougé. Clic droit pour retirer les deux.")}
 // Glisser un plan ailleurs : sans morceau tout se décale, avec un morceau les coupes restent sur les temps
 export function deplacerPlan(id,rang){
-  const P=E.p.plans,i=P.findIndex(p=>p.id===id);if(i<0||rang===i)return;const L=[...P],[p]=L.splice(i,1);L.splice(rang,0,p);
+  const P=E.p.plans,i=P.findIndex(p=>p.id===id);if(i<0||rang===i||P[i].queue)return;const L=[...P],[p]=L.splice(i,1);L.splice(rang,0,p);
   change(()=>{if(enVideo())recoller(L);else{const S=P.map(q=>[q.a,q.b]);L.forEach((q,k)=>[q.a,q.b]=S[k]);E.p.plans=L}});allerA(plan(id).a);fait('reordonner')}
 export function supprimer(){
   const {calques:C,sons:S,plans:Q}=choisis(),n=C.length+S.length+Q.length;if(!n){toast("Clique d'abord sur un plan, un calque ou un son.");return}
@@ -189,7 +198,7 @@ export function coller(){
   if(!caisse){toast("Copie d'abord quelque chose avec ⌘C.");return}const c=clone(caisse),f=Math.floor(E.tete),t0=Math.min(...[...c.calques,...c.sons].map(x=>x.a)),ids=[];
   if(c.plans.length&&!enVideo()&&!c.calques.length&&!c.sons.length){toast('Avec un morceau, les plans gardent leur place. Retire le morceau pour en coller.');return}
   change(P=>{for(const x of c.calques){const l=x.b-x.a;x.id=neuf('c');x.a=Math.min(f+x.a-t0,Math.max(0,P.duree-4));x.b=Math.min(P.duree,x.a+l);ids.push(x.id)}P.calques.push(...regroupe(c.calques));for(const x of c.sons){x.id=neuf('s');x.a=Math.min(f+x.a-t0,Math.max(0,P.duree-2));ids.push(x.id);P.sons.push(x)}
-    if(c.plans.length&&enVideo()){const p=planA(f),i=p?P.plans.indexOf(p)+(f-p.a<p.b-f?0:1):0,A=P.plans.map(q=>({id:q.id,a:q.a,b:q.b}));c.plans.forEach(q=>{q.id=neuf('p');ids.push(q.id)});const L=[...P.plans];L.splice(i,0,...c.plans);recoller(L,A)}});choisirTous(ids)}
+    if(c.plans.length&&enVideo()){const p=planA(f),i=p?P.plans.indexOf(p)+(f-p.a<p.b-f?0:1):0,A=P.plans.map(q=>({id:q.id,a:q.a,b:q.b}));c.plans.forEach(q=>{q.id=neuf('p');ids.push(q.id)});const L=P.plans.filter(q=>!q.queue);L.splice(i,0,...c.plans.filter(q=>!q.queue));recoller(L,A)}});choisirTous(ids)}
 export function dupliquer(){
   const {calques:C,sons:S,plans:Q}=choisis();if(Q.length&&!C.length&&!S.length){const g=caisse;caisse=clone({calques:[],sons:[],plans:Q});allerA(Q.at(-1).b-1);coller();caisse=g;return}if(!C.length&&!S.length){toast('Sélectionne un plan, un calque ou un son à dupliquer.');return}
   const ids=[],seul=C.length+S.length===1;change(P=>{const N=regroupe(C.map(c=>{const n=clone(c);n.id=neuf('c');if(!aCles(n,'x'))n.x=borne(n.x+.05,0,1);if(!aCles(n,'y'))n.y=borne(n.y+.04,0,1);ids.push(n.id);return n}));if(seul&&N[0])P.calques.splice(P.calques.indexOf(C[0])+1,0,N[0]);else P.calques.push(...N);

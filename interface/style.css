@@ -200,3 +200,4 @@ body.avec-graphe{--graphe:172px}body.avec-graphe #app{grid-template-rows:52px mi
 
 /* le menu de gauche tient toujours en entier */#rail button{flex:1 1 0;min-height:22px;max-height:58px;justify-content:center}
 .bulle[role=menu]{display:grid;grid-template-columns:minmax(0,auto)}.bulle[role=menu] .item{width:auto;white-space:nowrap}
+.sonb canvas{width:100%;height:24px}
