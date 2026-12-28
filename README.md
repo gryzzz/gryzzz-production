@@ -8,7 +8,7 @@ App Mac de montage vidéo, pensée pour les clips : timeline, modèles, effets, 
 
 Il faut un Mac avec une puce Apple (M1 ou plus) et macOS 13 ou plus.
 
-1. Télécharge `Gryzzz-Production.zip` dans [la dernière version](../../releases/latest) et ouvre-le.
+1. [Télécharge l'app](https://github.com/gryzzz/gryzzz-production/archive/refs/heads/main.zip) et ouvre le fichier zip.
 2. Ouvre l'app Terminal, écris `bash ` avec un espace à la fin.
 3. Glisse `Installer.command` dans la fenêtre, puis appuie sur Entrée.
 
