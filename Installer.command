@@ -10,7 +10,7 @@ export PYTHONUTF8=1 PYTHONNOUSERSITE=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 NOM="Gryzzz Production"
 VIEUX="Impact Studio"          # ancien nom : son dossier garde les projets
 IDENT="local.impactstudio.app"
-VERSION="4.0"
+VERSION="4.0.1"
 SUPPORT="$HOME/Library/Application Support/$VIEUX"
 APPS="$HOME/Applications"
 APP="$APPS/$NOM.app"
@@ -55,7 +55,7 @@ case "$MAJEUR" in ''|*[!0-9]*) echec "Version de macOS illisible : $MACOS";; esa
 [ "$MAJEUR" -ge 13 ] || echec "Il faut macOS 13 ou plus (ici : $MACOS). Mets ton Mac à jour, puis relance."
 
 ICI="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd -P)" || echec "Je ne trouve pas le dossier de l'app."
-for f in serveur.py atelier.py suite.py fenetre.py moteur interface mac/exigences.txt mac/Icone.icns; do
+for f in serveur.py atelier.py suite.py bassin.py fenetre.py moteur interface mac/exigences.txt mac/Icone.icns; do
   [ -e "$ICI/$f" ] || echec "Il manque « $f » à côté de ce fichier. Laisse Installer.command dans son dossier d'origine, décompressé."
 done
 case "$ICI/" in "$SUPPORT/"*|"$APP/"*) echec "Lance plutôt le fichier du dossier que tu as téléchargé.";; esac

@@ -1,6 +1,6 @@
 // Timeline : règle, forme d'onde, plans, sons, calques, images clés
 import {E,FPS,$,quand,dit,borne,h,planA,plan,calque,son,rush,choisir,allerA,debut,vif,fin,abandon,clone,change,decalerCles,ordre,enVideo,deplacerPlan,fait,tempsDans,dansSel,plusSel,choisirTous,choisis,duGroupe} from './etat.js';
-import {ico} from './icones.js';import {pret,etatTr,nbTr,TRANCHE,suivreGeste,stop} from './apercu.js';import {crete} from './sons.js';
+import {ico} from './icones.js';import {pret,auRepos,etatTr,nbTr,TRANCHE,suivreGeste,stop} from './apercu.js';import {crete} from './sons.js';
 const corps=$('#tl-corps'),dedans=$('#tl-dedans'),haut=$('#tl-plans'),zone=$('#tl-calques'),noms=$('#tl-noms-calques'),regle=$('#tl-regle'),g=regle.getContext('2d'),tete=$('#tete'),zoom=$('#zoom'),aimantee=$('#aimantee');
 export const T={z:2,aimant:true,amp:1};let ajuste=true,sale=true,vw=100,drag=null;const ZM=24;
 const zMin=()=>Math.max(.02,(vw-24)/Math.max(1,E.p?.duree||1));
@@ -60,7 +60,7 @@ export function rendre(){
     const vs=[q.rush,q.genre,q.t.toFixed(1),q.b-q.a,Math.round(w/96),q.vitesse,q.inverse,q.fige].join();if(bl.vue!==vs&&!(drag==='bord'&&bl.vue)){bl.vue=vs;bandeVues(q,w,bl.el.firstChild)}
     const sig=[q.genre,q.style,q.entree,q.sortie,q.effets.map(e=>e.nom),q.lumieres,dansSel(q.id),w<26,T.porte?.id===q.id,q.vitesse,q.rampe,q.inverse,q.fige].join();if(bl.sig===sig)return;bl.sig=sig;
     const c=bl.el.children;bl.el.className='plan '+q.genre+(dansSel(q.id)?' sel':'')+(T.porte?.id===q.id?' porte':'');
-    c[1].style.background=q.genre==='rx'?COUL.rouge:q.genre==='fin'?'var(--eteint)':COUL[q.style]||'#888';
+    c[1].style.background=q.genre==='fin'?'var(--eteint)':COUL[q.style]||'#888';
     const m=[];if(q.entree!=='sec')m.push(q.entree);for(const e of q.effets)m.push(e.nom);if(q.sortie)m.push(q.sortie);if(q.lumieres.length)m.push('lumieres');c[2].innerHTML=w<26?'':m.map(ico).join('')+(lent(q)?`<em>${lent(q)}</em>`:'');c[2].style.display=(m.length||lent(q))&&w>=26?'':'none'});
   // sons
   const rg=rangSons(),hs=voies*27+3;
@@ -79,7 +79,7 @@ export function rendre(){
     const sig=c0.genre+nom+!!c0.cache+!!c0.verrou;if(sig!==bl.sig){bl.sig=sig;bl.el.children[0].innerHTML=ico(c0.genre);bl.el.children[1].textContent=nom;bl.el.title=nom;const [,,o,k]=bl.el.children;o.innerHTML=ico(c0.cache?'oeil0':'oeil');o.title=c0.cache?'Montrer':'Cacher';o.setAttribute('aria-label',o.title+' '+nom);o.classList.toggle('on',!!c0.cache);k.innerHTML=ico(c0.verrou?'cadenas':'cadenas0');k.title=c0.verrou?'Déverrouiller':'Verrouiller';k.setAttribute('aria-label',k.title+' '+nom);k.classList.toggle('on',!!c0.verrou)}});
   zone.style.height=hs+n*30+'px';zone.style.setProperty('--hs',hs+'px');
   let as=zone.querySelector('.astuce');if(!n&&p.plans.length){if(!as){as=div('astuce','Un objet ou un texte choisi à gauche se pose ici, au-dessus de ta vidéo.');zone.append(as)}as.style.top=hs+9+'px'}else as?.remove();
-  const faits=p.plans.filter(pret).length;$('#etat-cache').textContent=!p.plans.length?'':faits===p.plans.length?'Aperçu prêt':'Aperçu en préparation';
+  const faits=p.plans.filter(pret).length;$('#etat-cache').textContent=!p.plans.length?'':faits===p.plans.length||auRepos()?'Aperçu prêt':'Aperçu en préparation';
 }
 function dessineRegle(x0){
   const d=window.devicePixelRatio||1,W=vw,Ht=70,p=E.p,z=T.z;if(regle.width!==Math.round(W*d)){regle.width=Math.round(W*d);regle.height=Ht*d;regle.style.width=W+'px'}

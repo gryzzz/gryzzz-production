@@ -41,12 +41,16 @@ function planifie(){
   if(!E.p||E.sale||E.geste||(E.tache&&E.tache.genre==='montage'))return;const P=E.p.plans;if(!P.length)return;
   const vivantes=new Set();for(const p of P)for(let k=0;k<nbTr(p);k++)vivantes.add(cleC(p,k));
   for(const [k,c] of enVol)if(!vivantes.has(k)){c.abort();enVol.delete(k)}
-  const f=Math.floor(E.tete);let i=P.indexOf(planA(f));if(i<0)i=0;let vus=0;
+  if(octets>2.4e8)for(const [k,c] of cache){if(octets<=2.4e8)break;if(!vivantes.has(k)){cache.delete(k);parRush.get(c.rush)?.delete(k);octets-=c.octets;memo.clear()}} // les anciens réglages d'abord
+  repos=false;const f=Math.floor(E.tete);let i=P.indexOf(planA(f));if(i<0)i=0;let vus=0;
   const max=possible()&&E.joue?1:2;for(let j=0;j<=P.length&&enVol.size<max;j++){
     const p=P[(i+j)%P.length],n=nbTr(p),lk=look(p),ici=n>1?Math.floor((f-p.a)/TR):0;
-    for(let k=j?0:ici;k<(j===P.length?ici:n)&&enVol.size<max;k++){const q=cleC(p,k);if(octets>3e8&&++vus>12)return;if(cache.has(q)||enVol.has(q)||(rates.get(q)||0)>2||couverte(p,k,lk))continue;charge(p,k,q)}
+    for(let k=j?0:ici;k<(j===P.length?ici:n)&&enVol.size<max;k++){const q=cleC(p,k);if(octets>3e8&&++vus>12){repos=!enVol.size;return}if(cache.has(q)||enVol.has(q)||(rates.get(q)||0)>2||couverte(p,k,lk))continue;charge(p,k,q)}
   }
+  repos=!enVol.size;
 }
+let repos=false;export const auRepos=()=>repos&&!E.sale;
+setInterval(()=>{if(rates.size&&E.p){rates.clear();planifie()}},12000); // un calcul raté est retenté plus tard, il ne reste jamais bloqué
 async function charge(p,k,q){
   const c=new AbortController(),n0=nbTr(p),de=n0>1?k*TR:0,meta={plan:p.id,rush:p.rush,look:look(p),vit:vite(p),t0:0};enVol.set(q,c);const src=clone(p),l=L;dit('cache');
   try{
@@ -109,11 +113,12 @@ function dessiner(){
 let audio=$('#audio'),base=0,tBase=0,sonOk=false,muet=false,jeton=0;
 const repart=()=>{base=E.tete;tBase=performance.now()};
 quand('ouvert',()=>{stop();audio.pause();sonOk=false});
-quand('son',async()=>{ // nouveau mixage : on change de piste au même instant, sans couper l'image
+quand('son',()=>charger(0));
+async function charger(essai){ // nouveau mixage : on change de piste au même instant, sans couper l'image
   const j=++jeton,p=E.p;if(!p.duree){audio.pause();sonOk=false;repart();return}
   try{
     const r=await fetch('/api/son?cle='+encodeURIComponent(p.cle_son??''));if(!r.ok)throw 0;const b=await r.blob();if(j!==jeton)return;
-    const url=URL.createObjectURL(b),n=new Audio();n.preload='auto';n.muted=muet;n.src=url;
+    const url=essai<2?URL.createObjectURL(b):'/api/son?cle='+encodeURIComponent(p.cle_son??'')+'&e='+essai,n=new Audio();n.preload='auto';n.muted=muet;n.src=url;
     await new Promise((ok,ko)=>{n.oncanplay=ok;n.onerror=ko;n.load()});if(j!==jeton){URL.revokeObjectURL(url);return}
     const vieux=audio,pose=t=>new Promise(ok=>{n.onseeked=ok;n.currentTime=t;setTimeout(ok,300)});
     await pose(E.tete/FPS+(E.joue?.06:.001));if(j!==jeton)return;
@@ -121,8 +126,8 @@ quand('son',async()=>{ // nouveau mixage : on change de piste au même instant, 
       vieux.src=url;vieux.onloadedmetadata=()=>{vieux.currentTime=E.tete/FPS;if(E.joue)vieux.play().catch(()=>{});sonOk=true};return}}
     vieux.pause();if(vieux.src.startsWith('blob:'))URL.revokeObjectURL(vieux.src);vieux.removeAttribute('src');audio=n;sonOk=true;
     if(!E.joue){n.pause();n.currentTime=E.tete/FPS+.001}
-  }catch(e){if(j===jeton){sonOk=false;repart();erreur(new Error("Le son n'a pas pu être chargé. L'image reste lisible."))}}
-});
+  }catch(e){if(j===jeton&&essai<3){sonOk=false;repart();setTimeout(()=>{if(j===jeton)charger(essai+1)},400*(essai+1));return}if(j===jeton){sonOk=false;repart();erreur(new Error("Le son n'a pas pu être chargé. L'image reste lisible."))}}
+}
 export function couperSon(){muet=!muet;audio.muted=muet;return muet}
 export function lire(){if(!E.p||!E.p.plans.length)return;if(E.tete>=E.p.duree-2)allerA(0);E.joue=true;E.sens=1;repart();if(sonOk){audio.currentTime=E.tete/FPS;audio.play().catch(()=>{sonOk=false;repart()})}dit('joue');fait('lire')}
 // J K L : reculer, arrêter, avancer, et plus vite si on insiste

@@ -78,7 +78,7 @@ class Suite:
             W, H = studio.dims(self.p["format"], int(borne(d.get("l"), 180, 1080, 360))); q = self.plein(c); cle = {k: v for k, v in q.items() if k not in ("id", "x", "y", "rot", "taille", "opacite", "cles", "anim_e", "anim_s", "anim_b", "trajet", "attache", "groupe", "cache", "verrou", "melange", "auto", "modele")}
             if c["genre"] != "spectre": cle["b"] -= cle["a"]; cle["a"] = 0
         f = self.cache / ("y-%s.spr" % self.empreinte(studio.VERSION, cle, W, H))
-        if not f.exists(): self._une_fois(str(f), studio.tache_sprite, dict(q, a=0, b=c["b"] - c["a"]), W, H, str(f), pool=self.vite)
+        if not f.exists(): self._une_fois(str(f), studio.tache_sprite, dict(q, a=0, b=c["b"] - c["a"]), W, H, str(f), pool=self.vite, rang=0)
         return f
 
     # ------------------------------------------------------------ mon IA
@@ -152,7 +152,7 @@ class Suite:
         if not x: raise Erreur("Proposition inconnue.")
         P = x["plans"]; q = P[int(len(P) * (.15 + .33 * int(borne(n, 0, 2, 0))))]; f = self.cache / ("v-%s-%s.jpg" % (i, int(borne(n, 0, 2, 0))))
         if not f.exists():
-            W, H = studio.dims(self.p["format"], 240); f.write_bytes(self.vite.submit(studio.tache_image, self.interne(q, False), [], W, H, self.reg(), q["a"] + min(9, (q["b"] - q["a"]) // 2)).result())
+            W, H = studio.dims(self.p["format"], 240); f.write_bytes(self.vite.submit(studio.tache_image, self.interne(q, False), [], W, H, self.reg(), q["a"] + min(9, (q["b"] - q["a"]) // 2), rang=2).result())
         return f
 
     def ia_choisir(self, d):
@@ -310,7 +310,7 @@ class Suite:
                 x.extractall(T / "z")
             s = next((p.parent for p in (T / "z").rglob("fenetre.py")), None)
             if not s or empreinte_dossier(s) != str(m["contenu"]).lower(): raise Erreur("Le fichier reçu ne correspond pas à l'original. Je n'ai rien changé.")
-            if not all((s / n).exists() for n in ("serveur.py", "atelier.py", "suite.py", "interface/index.html", "moteur/studio.py", "mac/exigences.txt", "Installer.command")): raise Erreur("La mise à jour est incomplète. Je n'ai rien changé.")
+            if not all((s / n).exists() for n in ("serveur.py", "atelier.py", "suite.py", "bassin.py", "interface/index.html", "moteur/studio.py", "mac/exigences.txt", "Installer.command")): raise Erreur("La mise à jour est incomplète. Je n'ai rien changé.")
             if (s / "mac" / "exigences.txt").read_bytes() != (A / "mac" / "exigences.txt").read_bytes():       # nouveaux modules : c'est l'installateur qui sait faire
                 g = Path.home() / "Downloads" / ("Gryzzz Production " + str(m["version"])); g.exists() or shutil.copytree(s, g); (g / "Installer.command").chmod(0o755)
                 if sys.platform == "darwin": subprocess.Popen(["/usr/bin/open", "-a", "Terminal", str(g / "Installer.command")])

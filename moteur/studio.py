@@ -4,7 +4,7 @@ import numpy as np, cv2
 from . import avance as V, effets as E, incruste as I, rendu, sources as X, titres
 from .rushs import lecteur
 
-VERSION = 50
+VERSION = 51
 OBJ = ("objet", "chrome", "vfx", "intro", "video", "image")
 try: from . import effets2 as E2
 except Exception: E2 = None

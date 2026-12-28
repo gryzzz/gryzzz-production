@@ -65,6 +65,7 @@ else if(e==14){vec2 p=(q-.5)*R;float r=.5*length(R)*(.98-.14*f),d=length(p)/r,s=
 else if(e==15){float m=floor(min(R.x,R.y)/(4.+6.*f)*540./min(R.x,R.y)+.5);vec2 n=max(vec2(16.),floor(m*R/min(R.x,R.y))),i=floor(q*n);vec3 s=textureLod(S,(i+.5)/n,log2(R.x/n.x)).rgb;s=s*1.75-gris(s)*.55-.047;ivec2 b=ivec2(i)&3;float o=float(((b.x^b.y)&1)*8+(b.y&1)*4+(((b.x^b.y)>>1)&1)*2+((b.y>>1)&1))/16.*.19;c=clamp(floor((s+o)*255./48.)*.2,0.,1.);}
 else if(e==16){vec2 st=stat(false);float lo=max(0.,st.x-2.*st.y),y=clamp((gris(c)-lo)/max(.2,min(1.,st.x+1.25*st.y)-lo),0.,1.)*255.;vec3 x=y<70.?mix(vec3(18.,8.,30.),vec3(58.,22.,92.),y/70.):y<140.?mix(vec3(58.,22.,92.),vec3(60.,140.,70.),(y-70.)/70.):y<195.?mix(vec3(60.,140.,70.),vec3(124.,245.,43.),(y-140.)/55.):mix(vec3(124.,245.,43.),vec3(238.,255.,225.),(y-195.)/60.);c=mix(c,x/255.,min(1.,.25+f));}
 else if(e==17){vec2 C=vec2(.5+.17*sin(k*.06+g),.45+.12*sin(k*.083+g*2.)),d=(q-C)*vec2(1.,h);float r=.27+.1*f,x=length(d)/r,m=clamp(1.-x*x,0.,1.);c=t(q-(q-C)*(.3+.32*f)*pow(m,.6))+smoothstep(.02,0.,abs(x-1.))*.4;}
+else if(e==18){vec2 st=stat(false);float s=max(.047,st.x+.55*st.y),y=gris(textureLod(S,refl(q),1.).rgb);c=clamp((vec3(y)-s*vec3(1.06,.95,.88))/(s*vec3(.22,.20,.22)),0.,1.);}
 O=vec4(clamp(c,0.,1.),1.);}`,
 mix:`uniform sampler2D S,A;uniform int n;uniform float p;void main(){float e=p*p*(3.-2.*p),m=e;vec3 a=texture(A,uv).rgb,b=texture(S,uv).rgb;if(n==1||n==2){float k=p<.5?1.-min(1.,p*2.):min(1.,p*2.-1.);O=vec4((p<.5?a:b)*k+(n==2?1.-k:0.),1.);return;}
 if(n==4){float x=uv.x+e;O=vec4(x<1.?texture(A,vec2(x,uv.y)).rgb:texture(S,vec2(x-1.,uv.y)).rgb,1.);return;}if(n==3)m=clamp((1.08*e-uv.x)/.08,0.,1.);if(n==5){float d=length((uv-.5)*R)-length(R)*.5*e*1.03;m=clamp(.5-d/4.,0.,1.);}O=vec4(mix(a,b,m),1.);}`,
@@ -168,8 +169,9 @@ function base(p,f,A){
   const d=(valeur(p,'tourner',f)||0)*Math.PI/180,c=Math.abs(Math.cos(d)),s=Math.abs(Math.sin(d));return passe('geo',{S,C,mode,D,mir:p.miroir?1:0,rot:Math.abs(d)<.0009?[0,1]:[d,Math.max(c+s*H/W,c+s*W/H)],T:[S.w,S.h]})}
 function plan(p,f,A,seul){
   let e;const n=p.b-p.a,k=f-p.a;if(p.genre==='fin'||!p.rush){e=etage();gl.bindFramebuffer(gl.FRAMEBUFFER,e.f);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);return e}
-  e=base(p,f,A);if(!e)return null;if(p.genre==='rx')A.approx=true;
+  e=base(p,f,A);if(!e)return null;
   if(!seul)for(const c of E.p.calques)if(OBJ.has(c.genre)&&!libreC(c)&&!c.cache&&f>=c.a&&f<c.b)e=poser(e,c,f,true,A);
+  if(p.genre==='rx'){let o=passe('une',{S:e.t,A:[1.04+.03*Math.min(k,6),0,0,0],mode:0,M:[0,1,0,0],tor:0,g:1});rend(e);mips(o);e=passe('effet',{S:o.t,e:18,k,f:1,g:0});rend(o);return e}
   const q1=k/Math.max(1,n-1),reste=n-1-k,ent=p.entree,so=p.sortie,G=graine(p.id);let z=p.pousse?1.02+.05*(p.pousse>0?q1:1-q1)*Math.min(1,n/25):1,dx=0,dy=0,fl=0,g=1;
   if((ent==='flash'||ent==='double')&&k<7){const q=1-k/7;z*=1+.24*q**2.2;fl=Math.max(fl,H/26*q**1.6);g=1+.35*q;dx=W*.01*q*Math.sin(k*2.6+G);dy=H*.012*q*Math.cos(k*3.1)}else if(ent==='flou'&&k<5){const q=1-k/5;z*=1+.12*q*q;fl=H/40*q**1.4;g=1+.2*q}
   for(const t of battre(p)){if(f>=t&&f-t<6){const q=1-(f-t)/6;z*=1+.07*q*q;fl=Math.max(fl,H/95*q)}else if(f>t)z*=1.015}

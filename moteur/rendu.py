@@ -34,7 +34,7 @@ def une(s, f, img, W, H, reg, fps):
     p = k / max(1, n - 1)
     doux = reg["flash_doux"]
     if s["genre"] == "rx":
-        x = E.rayons_x(E.aff(img, 1.04 + .03 * k))
+        x = E.rayons_x(E.aff(img, 1.04 + .03 * min(k, 6)))
         if k == 0: x = cv2.add(E.flou(x, H / 60), (40, 40, 40, 0))
         elif k == 1: x = E.flou(x, H / 160)
         return sous_titres(x, f, W, H, reg)

@@ -20,7 +20,11 @@ export async function api(chemin,corps){
   return j;
 }
 export function toast(t,err){const d=document.createElement('div');d.className='toast'+(err?' err':'');d.textContent=t;const T=$('#toasts');while(T.children.length>2)T.firstChild.remove();T.append(d);setTimeout(()=>d.remove(),err?7000:2600)}
-export const erreur=e=>toast(e.message||String(e),true);
+export const erreur=e=>{journal('message : '+(e.message||e)+(e.stack?' '+e.stack:''));toast(e.message||String(e),true)};
+// Ce qui casse dans la page va dans le journal du Mac : sans ça, un bug reste invisible
+let nJ=0;function journal(t){if(nJ++<60)fetch('/api/journal',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({texte:t})}).catch(()=>{})}
+addEventListener('error',e=>{if(e.message&&!/ResizeObserver/.test(e.message))journal('erreur : '+e.message+' '+(e.filename||'').split('/').pop()+':'+e.lineno+':'+e.colno)});
+addEventListener('unhandledrejection',e=>{const r=e.reason;if(r?.name!=='AbortError')journal('promesse : '+(r?.stack||r?.message||r))});
 
 export const planA=f=>{const P=E.p?E.p.plans:[];let a=0,b=P.length-1;while(a<=b){const m=a+b>>1,p=P[m];if(f<p.a)b=m-1;else if(f>=p.b)a=m+1;else return p}return null};
 export const plan=id=>E.p.plans.find(p=>p.id===id);

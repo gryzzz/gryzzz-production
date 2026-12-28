@@ -143,7 +143,7 @@ function rMulti(){
   if(c.calques.length)o.push(pli('manim','Animation de tous',false,action1("Copier l'animation du premier sur les autres",()=>{const L=choisis().calques,a=L[0];change(()=>L.slice(1).forEach(x=>{for(const k of ['anim_e','anim_s','anim_b'])x[k]=clone(a[k]??null)}));toast('Même animation pour tous.')})));return o}
 function rPlan(){
   const P=()=>planSel()||{lumieres:[],cadre:{}},p=P(),ru=p.rush&&rush(p.rush);
-  const o=[tete('film',p.genre==='fin'?'Écran de fin':p.genre==='rx'?'Passage rouge':'Plan '+(E.p.plans.indexOf(p)+1),()=>{const p=P();return `${temps(p.a)} à ${temps(p.b)}, ${p.b-p.a} images`})];
+  const o=[tete('film',p.genre==='fin'?'Écran de fin':'Plan '+(E.p.plans.indexOf(p)+1),()=>{const p=P();return `${temps(p.a)} à ${temps(p.b)}, ${p.b-p.a} images`})];
   const b=el('<div class="boutons" style="margin-top:0"><button class="bt">Couper</button><button class="bt"></button></div>');b.children[0].onclick=()=>couperA(E.tete);b.children[1].textContent=enVideo()?'Supprimer':'Fusionner';b.children[1].onclick=()=>fusionner(P());
   const s1=sect(b);if(ru)s1.append(curseur('Son du plan',0,1.5,.01,()=>P().volume??1,v=>P().volume=v,{k:100,u:' %'}));o.push(s1);
   if(ru&&p.genre!=='fin')o.push(p.playback?pli('vit','Vitesse',true,el('<p class="conseil">Ce plan est calé sur les lèvres. Coupe « Lèvres synchro » plus bas pour changer sa vitesse.</p>')):pli('vit','Vitesse',true,...(p.fige?[el('<p class="conseil">Image figée : tire son bord dans la timeline pour la faire durer.</p>')]:[vitesse(()=>P().vitesse||1,P),h3('Accélérer ou ralentir en cours de plan'),rampes(()=>P().rampe,v=>P().rampe=v),bascul("À l'envers",'La vidéo et son son sont lus à reculons',()=>P().inverse,v=>P().inverse=v),action1("Figer l'image ici",figer)])));
@@ -309,7 +309,7 @@ $('#calmer').onclick=()=>basculeBulle($('#calmer'),r=>{menu([['calmer','Tout cal
 $('#plus-video').onclick=()=>parcourir('videos');
 $('#morceau').onclick=()=>{if(!E.p?.musique)return parcourir('son');basculeBulle($('#morceau'),r=>{menu([['reglage','Volume et fondus',()=>{choisir(null);R.scrollTop=9999}],['note','Changer de morceau',()=>parcourir('son')],['poubelle','Retirer le morceau',sansMorceau]],r.left,r.top-118);ancre=$('#morceau')})};
 quand('projet',()=>{const m=E.p.musique,b=$('#morceau'),t=m?m.nom:'Ajouter un morceau';if(b.title!==t||!b.firstChild){b.title=t;b.innerHTML=ico(m?'note':'plus')+`<span>${m?h(m.nom):'Morceau'}</span>`;$('#nom-son').textContent=m?'Morceau':'Son des vidéos'}$('#calmer').disabled=!E.p.plans.length});
-const quandS=m=>{const d=new Date(typeof m==='number'?m*(m<1e12?1000:1):m);return isNaN(d)?'':d.toLocaleDateString('fr-BE',{day:'numeric',month:'short'})};
+const quandS=m=>{const d=new Date(typeof m==='number'?m*(m<1e12?1000:1):m);return isNaN(d)?'':d.toLocaleDateString('fr-BE',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'})};
 $('#logo').onclick=()=>basculeBulle($('#logo'),async r=>{
   let L=[];try{L=await api('projets')}catch(e){erreur(e)}if(ancre!==$('#logo'))return;
   menu([['plus','Nouveau projet',()=>changerProjet('nouveau',{})],['note',E.p.musique?'Changer de morceau':'Ajouter un morceau',()=>parcourir('son'),'',occupe()],['film','Ajouter des vidéos',()=>parcourir('videos'),'',occupe()],...(L.length?[0]:[]),...L.slice(0,8).map(p=>['dossier',p.nom,()=>changerProjet('ouvrir',{id:p.id}),quandS(p.modifie)]),...lignesVersion()],r.left,r.bottom+6);ancre=$('#logo')});

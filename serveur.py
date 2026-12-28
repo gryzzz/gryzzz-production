@@ -1,7 +1,7 @@
 """Serveur local de Gryzzz Production : projet, rendu en cache, export. Voir CONTRAT.md."""
-import copy, hashlib, json, os, re, subprocess, sys, tempfile, threading, time, uuid
+import copy, errno, hashlib, json, os, re, subprocess, sys, tempfile, threading, time, uuid
 import multiprocessing as mp
-from concurrent.futures import ProcessPoolExecutor
+from bassin import Bassin
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
@@ -100,8 +100,8 @@ class Studio(Suite, Atelier):
         self.v = threading.RLock()
         try: ram = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 1e9
         except (ValueError, OSError, AttributeError): ram = 8
-        self.pool = ProcessPoolExecutor(max(2, min(6, (os.cpu_count() or 4) - 2, int(ram / 2.6))), mp_context=mp.get_context("spawn"), max_tasks_per_child=120)
-        self.vite = ProcessPoolExecutor(2 if ram > 12 else 1, mp_context=mp.get_context("spawn"), max_tasks_per_child=120)      # images et vignettes : jamais derriere un gros calcul
+        self.pool = Bassin(max(2, min(6, (os.cpu_count() or 4) - 2, int(ram / 2.6))))
+        self.vite = Bassin(2 if ram > 12 or (os.cpu_count() or 4) > 5 else 1)      # images et vignettes : jamais derriere un gros calcul
         self.vifs = {}                       # cle -> Future, pour ne jamais calculer deux fois
         self.tache = dict(genre=None, progres=0, texte="", erreur=None, fichier=None)
         self.bandes = None
@@ -693,7 +693,7 @@ class Studio(Suite, Atelier):
                     r["analyse"] = .2
                 F = []
                 for r in L:
-                    f = self.cache / ("n-%s.json" % empreinte(3, r["chemin"], r["taille"])); F.append((r, f, None if f.exists() else self.pool.submit(studio.tache_visuel, r["chemin"])))
+                    f = self.cache / ("n-%s.json" % empreinte(3, r["chemin"], r["taille"])); F.append((r, f, None if f.exists() else self.pool.submit(studio.tache_visuel, r["chemin"], rang=2)))
                 for r, f, j in F:
                     try: x = json.loads(f.read_text()) if j is None else j.result()
                     except Exception: x = None
@@ -817,10 +817,10 @@ class Studio(Suite, Atelier):
     def _3d(self): return any(c["derriere"] or c["suivi"] or c.get("fond") == "personne" for c in self.p["calques"])
 
     # ------------------------------------------------------------ images
-    def _une_fois(self, k, f, *a, pool=None):
+    def _une_fois(self, k, f, *a, pool=None, rang=1):
         with self.v:
             j = self.vifs.get(k)
-            if j is None or (j.done() and j.exception()): j = self.vifs[k] = (pool or self.pool).submit(f, *a)
+            if j is None or (j.done() and j.exception()): j = self.vifs[k] = (pool or self.pool).submit(f, *a, rang=rang)
         try: return j.result()
         finally:
             with self.v: self.vifs.pop(k, None)
@@ -833,7 +833,7 @@ class Studio(Suite, Atelier):
         f = self.cache / ("%s-%d%s.plan" % (cle, l, "" if nb is None else "-%d-%d" % (de, nb)))
         if not f.exists():
             if any(c["derriere"] or c["suivi"] or c.get("fond") == "personne" for c in a[1]): incruste.preparer(lambda t: None)
-            self._une_fois(str(f), studio.tache_plan, *a, str(f), de, nb)
+            self._une_fois(str(f), studio.tache_plan, *a, str(f), de, nb, rang=0)
         os.utime(f); return f
 
     def image(self, n, l):
@@ -841,7 +841,7 @@ class Studio(Suite, Atelier):
             q = next((q for q in self.p["plans"] if q["a"] <= n < q["b"]), None)
             if not q: raise Erreur("Pas d'image ici.")
             W, H = studio.dims(self.p["format"], l); a = (self.interne(q), copy.deepcopy(self.dedans(q)), W, H, self.reg(), n)
-        return self.vite.submit(studio.tache_image, *a).result()
+        return self.vite.submit(studio.tache_image, *a, rang=0).result()
 
     def vignette_rush(self, i):
         r = self.rush(i)
@@ -859,7 +859,7 @@ class Studio(Suite, Atelier):
         if not x: raise Erreur("Look inconnu.")
         W = [r for r in self.p["rushs"] if r["type"] == "video" and r["analyse"] >= 1][:1]; z = [(r["chemin"], r["duree"] * .35, r["hdr"], r["S"][int(len(r["S"]) * .35)][3], r["S"][int(len(r["S"]) * .35)][4], r["w"], r["h"]) for r in W]
         f = self.cache / ("w-%s.jpg" % empreinte(studio.VERSION, x, z))
-        if not f.exists(): self._une_fois(str(f), studio.tache_look, dict(x, couleur=self.une_couleur(x.get("couleur"))), z, str(f), pool=self.vite)
+        if not f.exists(): self._une_fois(str(f), studio.tache_look, dict(x, couleur=self.une_couleur(x.get("couleur"))), z, str(f), pool=self.vite, rang=2)
         return f
 
     def vignette_menu(self, i):
@@ -882,7 +882,7 @@ class Studio(Suite, Atelier):
             S.append((r["chemin"], min(k / r["F"], r["duree"] - .2), r["hdr"], x[3], x[4], r["w"], r["h"]))
         if len(S) == 1: S.append((S[0][0], (S[0][1] + r["duree"] * .45) % max(.3, r["duree"] - .3)) + S[0][2:])
         f = self.cache / ("m-%s.webp" % empreinte(studio.VERSION, i, S))
-        if not f.exists(): self._une_fois(str(f), studio.tache_vignette, art, S, str(f), pool=self.vite)
+        if not f.exists(): self._une_fois(str(f), studio.tache_vignette, art, S, str(f), pool=self.vite, rang=2)
         return f
 
     def nouveau_calque(self, d):
@@ -902,7 +902,7 @@ class Studio(Suite, Atelier):
             s = self.interne(q) if q else None; W, H = studio.dims(self.p["format"], 360)
         if s and g in ("objet", "chrome"):
             incruste.preparer(lambda t: None)
-            c["x"], c["y"] = [round(v, 4) for v in self.vite.submit(studio.tache_place, s, c, W, H, a).result()]
+            c["x"], c["y"] = [round(v, 4) for v in self.vite.submit(studio.tache_place, s, c, W, H, a, rang=0).result()]
         return dict(c, boite=self.boite(c))
 
     def sous_titres(self, d):
@@ -1011,9 +1011,14 @@ class Requete(BaseHTTPRequestHandler):
         with open(f, "rb") as g:
             g.seek(a); r = b - a + 1
             while r > 0:
-                d = g.read(min(1 << 18, r))
+                d = memoryview(g.read(min(1 << 16, r)))
                 if not d: break
-                self.wfile.write(d); r -= len(d)
+                r -= len(d); essais = 0
+                while d:                                   # macOS refuse parfois un envoi quand le reseau interne est plein : on attend un peu
+                    try: d = d[self.connection.send(d):]; essais = 0
+                    except OSError as e:
+                        if e.errno not in (errno.ENOBUFS, errno.EAGAIN, errno.ENOMEM) or essais > 200: raise
+                        essais += 1; time.sleep(.01)
 
     def permis(self):
         # seulement cette app : ni un site web, ni une autre machine
@@ -1134,6 +1139,7 @@ class Requete(BaseHTTPRequestHandler):
         if c == "/api/exporter": s.lancer("export", lambda: s.exporter(d)); return self.corps({}, code=202)
         if c == "/api/projet": return self.corps(s.modifier(d))
         if c == "/api/musique": return self.corps(s.musique_retirer() if d.get("retirer") else s.regler_musique(d))
+        if c == "/api/journal": print("Page : %s" % str(d.get("texte"))[:900].replace("\n", " | "), flush=True); return self.corps(dict(ok=True))
         if c == "/api/plan_ajouter": return self.corps(s.ajouter_plan(d))
         if c == "/api/nettoyer": return self.corps(s.nettoyer(d.get("quoi") or []))
         if c == "/api/sous_titres": return self.corps(s.sous_titres(d))
