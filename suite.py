@@ -13,6 +13,18 @@ ZONES = dict(tiktok=[[0, 0, 1, .07], [.85, .42, .15, .36], [0, .79, 1, .21]], re
 _lecture = threading.Semaphore(3)
 
 
+HORS = ("maj.json", "README.md", ".gitignore", "images", "Installer.command", "LISEZ-MOI.txt", "CONTRAT.md")          # utiles sur GitHub, pas dans l'app
+
+
+def empreinte_dossier(d):
+    """empreinte du contenu : noms et octets de tous les fichiers, sauf le manifeste lui-meme"""
+    d = Path(d); h = hashlib.sha256()
+    for f in sorted((f for f in d.rglob("*") if f.is_file() and "__pycache__" not in f.parts and ".git" not in f.relative_to(d).parts), key=lambda f: f.relative_to(d).as_posix()):
+        n = f.relative_to(d).as_posix()
+        if n != "maj.json": h.update(n.encode() + b"\0" + hashlib.sha256(f.read_bytes()).digest())
+    return h.hexdigest()
+
+
 def neuf(): return uuid.uuid4().hex[:8]
 
 
@@ -290,14 +302,15 @@ class Suite:
         A = ICI; T = Path(tempfile.mkdtemp(prefix="maj-", dir=str(A.parent)))
         try:
             z = T / "maj.zip"
-            if self._telecharger(m["zip"], 800 << 20, z) != str(m["sha256"]).lower(): raise Erreur("Le fichier reçu ne correspond pas à l'original. Je n'ai rien changé.")
+            self._telecharger(m["zip"], 800 << 20, z)
             self.dire(.85, "Je vérifie la mise à jour")
             with zipfile.ZipFile(z) as x:
                 for n in x.namelist():
                     if n.startswith("/") or ".." in Path(n).parts: raise Erreur("Fichier de mise à jour refusé.")
                 x.extractall(T / "z")
             s = next((p.parent for p in (T / "z").rglob("fenetre.py")), None)
-            if not s or not all((s / n).exists() for n in ("serveur.py", "atelier.py", "suite.py", "interface/index.html", "moteur/studio.py", "mac/exigences.txt", "Installer.command")): raise Erreur("La mise à jour est incomplète. Je n'ai rien changé.")
+            if not s or empreinte_dossier(s) != str(m["contenu"]).lower(): raise Erreur("Le fichier reçu ne correspond pas à l'original. Je n'ai rien changé.")
+            if not all((s / n).exists() for n in ("serveur.py", "atelier.py", "suite.py", "interface/index.html", "moteur/studio.py", "mac/exigences.txt", "Installer.command")): raise Erreur("La mise à jour est incomplète. Je n'ai rien changé.")
             if (s / "mac" / "exigences.txt").read_bytes() != (A / "mac" / "exigences.txt").read_bytes():       # nouveaux modules : c'est l'installateur qui sait faire
                 g = Path.home() / "Downloads" / ("Gryzzz Production " + str(m["version"])); g.exists() or shutil.copytree(s, g); (g / "Installer.command").chmod(0o755)
                 if sys.platform == "darwin": subprocess.Popen(["/usr/bin/open", "-a", "Terminal", str(g / "Installer.command")])
@@ -305,7 +318,7 @@ class Suite:
             if subprocess.run([sys.executable, "-m", "compileall", "-q", str(s)], stdout=subprocess.DEVNULL).returncode: raise Erreur("La mise à jour est abîmée. Je n'ai rien changé.")
             n = T / "neuf"; n.mkdir()
             for f in s.iterdir():
-                if f.name not in ("Installer.command", "LISEZ-MOI.txt", "CONTRAT.md"): shutil.move(str(f), str(n / f.name))
+                if f.name not in HORS: shutil.move(str(f), str(n / f.name))
             v = A.parent / "application-avant"; shutil.rmtree(v, ignore_errors=True); os.rename(A, v)
             try: os.rename(n, A)
             except OSError: os.rename(v, A); raise
