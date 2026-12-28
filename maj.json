@@ -1,11 +1,11 @@
 {
- "version": "4.0.1",
- "zip": "https://codeload.github.com/gryzzz/gryzzz-production/zip/30e0288744b7f00de8b7fb1a110f1b30f97791ec",
- "contenu": "4da92e0799057ee8d732c82faaab56510901ceadf98d061c8ce550cf594d1b09",
- "taille": 110246650,
+ "version": "4.1",
+ "zip": "https://codeload.github.com/gryzzz/gryzzz-production/zip/dc754025068bf2358f6bc9312b5108cb17cd0064",
+ "contenu": "2a820815237e05ea5303277ff4de321ab8c431483dcee790b69abdcdd80a118f",
+ "taille": 110264994,
  "notes": [
-  "Corrigé : l'app se bloquait après un moment (aperçu, vignettes, textes)",
-  "Corrigé : menus trop larges, Rayons X qui zoomait sans fin",
-  "Nouveau : si un calcul tombe, il repart tout seul"
+  "Le son des vidéos est à part : tu coupes l'image sans couper le son",
+  "Monter tout seul et Mon IA ne répètent plus ta vidéo ni le son",
+  "Nouveau : supprimer l'image et le son ensemble, séparer le son d'un ancien projet"
  ]
 }
