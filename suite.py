@@ -287,7 +287,7 @@ class Suite:
         if not u.startswith("https://") and not os.environ.get("GRYZZZ_MAJ_ESSAI"): raise Erreur("Adresse de mise à jour refusée.")
         with urllib.request.urlopen(u, timeout=40) as r:
             if not f: return r.read(maxi)
-            n = int(r.headers.get("Content-Length") or 0); k = 0; h = hashlib.sha256()
+            n = int(r.headers.get("Content-Length") or 0) or int((getattr(self, "_manifeste", None) or {}).get("taille") or 0); k = 0; h = hashlib.sha256()
             with open(f, "wb") as g:
                 while b := r.read(1 << 20):
                     g.write(b); h.update(b); k += len(b)
